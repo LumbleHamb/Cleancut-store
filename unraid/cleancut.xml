@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>CleanCut</Name>
+  <Repository>ghcr.io/lumblehamb/clean-media-stack:latest</Repository>
+  <Registry>https://github.com/LumbleHamb/cleancut-store/pkgs/container/clean-media-stack</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support></Support>
+  <Project>https://shop.harrelsons.org/cleancut/?ref=unraid-ca</Project>
+  <Overview>CleanCut Suite mutes just the swear word (not the whole line) in the movies and shows on your Plex server, stars it out in the subtitles, and listens to the audio when subtitles are missing. The original audio stays inside each file as a backup track. Clean titles get a Kid Safe label in Plex so kid profiles only see cleaned titles (limiting profiles by label needs Plex Pass). Suite also finds and adds titles from sources you add yourself; none are included or enabled by default. Optional built-in VPN with kill switch (the only reason for NET_ADMIN).[br][br]
+PAID APP WITH A FREE TRIAL: 3 movies and 10 TV episodes, every feature, no card. Then CleanCut Cleaner $2.99 or CleanCut Suite $5.99, once, until January 1, 2027; then $9.99 / $14.99. No subscription. 30-day money-back guarantee. Not affiliated with Plex.[br][br]
+Set Media to the same share Plex uses. CleanCut rewrites those files to add a clean audio track, so back up anything irreplaceable first.</Overview>
+  <Category>MediaServer:Video Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8585]/</WebUI>
+  <Icon>https://cdn.jsdelivr.net/gh/LumbleHamb/cleancut-store@main/assets/icon.png</Icon>
+  <ExtraParams>--cap-add=NET_ADMIN --stop-timeout=60</ExtraParams>
+  <Requires>Plex Media Server. Paid app with a free trial (3 movies + 10 episodes).</Requires>
+  <Config Name="WebUI Port" Target="8585" Default="8585" Mode="tcp" Description="CleanCut dashboard (the only page you open)." Type="Port" Display="always" Required="true" Mask="false">8585</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/cleancut" Mode="rw" Description="CleanCut's settings, word list, history and backups (small)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/cleancut</Config>
+  <Config Name="Media (same share Plex uses)" Target="/media" Default="/mnt/user/media" Mode="rw" Description="Your existing movie and show folders, so CleanCut can clean them. It adds a clean audio track and keeps the original inside each file." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/media</Config>
+  <Config Name="Downloads (optional)" Target="/data" Default="/mnt/user/data" Mode="rw" Description="Where new titles are saved if you turn on finding and adding (Suite)." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/data</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User that owns your media files (Unraid default 99)." Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group that owns your media files (Unraid default 100)." Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+  <Config Name="TZ" Target="TZ" Default="America/Chicago" Mode="" Description="Your time zone, for schedules and logs." Type="Variable" Display="advanced" Required="false" Mask="false">America/Chicago</Config>
+  <Config Name="Intel/AMD GPU (optional)" Target="/dev/dri" Default="" Mode="" Description="Add /dev/dri for faster video shrinking. Leave blank if unsure." Type="Device" Display="advanced" Required="false" Mask="false"></Config>
+</Container>

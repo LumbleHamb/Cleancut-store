@@ -19,7 +19,7 @@ environment:
     note: Your time zone, for schedules and logs (for example America/Chicago).
 category: media
 name: CleanCut Suite
-version: "1.3.2"
+version: "1.3.3"
 tagline: All-in-one media manager and profanity filter for Plex
 icon: https://cdn.jsdelivr.net/gh/LumbleHamb/cleancut-store@main/Apps/CleanCut/icon.svg
 description: >-
@@ -56,7 +56,7 @@ description: >-
 
   Install guide: https://shop.harrelsons.org/cleancut/install/
 releaseNotes: >-
-  Umbrel: downloads now work on a new install (the download folder is prepared with the right owner). Subtitles that run past the end of a video no longer make cleaning fail. Getting another copy by itself never picks a copy filmed in a cinema. A file upgraded while it was being cleaned is no longer counted as a failed try. "No talking was heard" now points to Sonarr for TV episodes.
+  Umbrel: new movies and shows now go into Downloads/movies and Downloads/tv, where Plex already looks. The Kids library sits next to Movies instead of inside it. Umbrel: downloads now work on a new install (the download folder is prepared with the right owner). Subtitles that run past the end of a video no longer make cleaning fail. Getting another copy by itself never picks a copy filmed in a cinema. A file upgraded while it was being cleaned is no longer counted as a failed try. "No talking was heard" now points to Sonarr for TV episodes.
 developer: CleanCut Suite
 website: https://shop.harrelsons.org/cleancut/
 dependencies: []

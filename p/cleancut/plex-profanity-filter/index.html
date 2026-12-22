@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to filter profanity in Plex (2026)</title>
+<meta name="description" content="Plex has no built-in swear filter, but parents have real options: free tools, filtered streaming apps, a TV mute box, or CleanCut Suite. This guide explains how each one works, who it suits, and how to set up a Plex profile for your child that only shows clean titles.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://shop.harrelsons.org/cleancut/plex-profanity-filter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CleanCut Suite">
+<meta property="og:title" content="How to filter profanity in Plex (2026)">
+<meta property="og:description" content="Plex has no built-in swear filter, but parents have real options: free tools, filtered streaming apps, a TV mute box, or CleanCut Suite. This guide explains how each one works, who it suits, and how to set up a Plex profile for your child that only shows clean titles.">
+<meta property="og:url" content="https://shop.harrelsons.org/cleancut/plex-profanity-filter/">
+<meta property="og:image" content="https://shop.harrelsons.org/cleancut/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CleanCut Suite: an all-in-one media manager and profanity filter for Plex">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/cleancut/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/cleancut/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/cleancut/cleancut.v1.css?v=658e3d3b">
+</head>
+<body>
+<header class="cc-top"><div class="wrap"><a class="brand" href="/cleancut/" aria-label="CleanCut Suite home">
+<picture><source srcset="/cleancut/logo-dark.svg" media="(prefers-color-scheme: dark)">
+<img src="/cleancut/logo-light.svg" alt="CleanCut Suite" width="148" height="28"></picture></a><nav aria-label="CleanCut Suite"><a href="/cleancut/#features">Features</a><a href="/cleancut/install/">Install</a><a class="wide" href="/cleancut/remote/">From your phone</a><a href="/cleancut/help/">Help</a><a class="btn sm" href="/cleancut/#price"><span>Buy &middot; from <span data-cc-price="cleancut-cleaner">$2.99</span></span></a></nav></div></header>
+<main>
+<div class="wrap"><div class="doc"><h1>How to filter profanity in Plex (2026)</h1>
+<p>Plex has no built-in swear filter, but parents have real options: free tools, filtered streaming apps, a TV mute box, or CleanCut Suite. This guide explains how each one works, who it suits, and how to set up a Plex profile for your child that only shows clean titles.</p>
+<p><em>A note up front: we make CleanCut Suite, one of the options below. We've tried to be fair to the others, and we link to each one so you can check for yourself.</em></p>
+<h2>Why Plex doesn't do this already</h2>
+<p>Plex lets you limit what a child can see by age rating. It doesn't mute words. Parents have asked for it for years: the <a href="https://forums.plex.tv/t/profanity-filter/182952">"Profanity Filter" request</a> in Plex's Feature Suggestions forum was opened on March 5, 2017, and now runs to several pages of replies. A later request, <a href="https://forums.plex.tv/t/mute-filter-profanity/306311">"Mute/Filter Profanity"</a>, was closed as a duplicate. Some replies point out that muting on the fly would add work for the server. Either way, Plex hasn't added a filter, so families use outside tools.</p>
+<h2>The two ways to filter</h2>
+<p>Every option below works in one of two ways:</p>
+<ol>
+<li><strong>It changes the file.</strong> A tool saves a clean audio track inside the movie file, so every Plex app on every TV can play it.</li>
+<li><strong>It filters while you watch.</strong> An app or a box mutes words as they come up, but only on the devices that have it.</li>
+</ol>
+<p>To find the words, tools read the <strong>subtitles</strong> (fast, but subtitles sometimes leave words out) or <strong>listen</strong> to the audio with speech recognition (catches more, but slower and still not perfect).</p>
+<h2>Free do-it-yourself tools</h2>
+<p>These are free, made by hobbyists, and suit people comfortable with Docker or the command line.</p>
+<ul>
+<li><strong><a href="https://github.com/mmguero/cleanvid">cleanvid</a></strong> reads a movie's subtitles, mutes the audio wherever a word on your list appears, and saves a cleaned copy. It can also write an EDL file (a list of mute points that Kodi and some players understand). <em>Take: a solid, long-running tool, but you run it one title at a time from the command line.</em></li>
+<li><strong><a href="https://github.com/leestow/Censorarr">Censorarr</a></strong> listens with Whisper speech recognition and adds a separate clean audio track, keeping the original. Its author <a href="https://forums.plex.tv/t/new-project-censorarr/941778">says plainly</a> that speech recognition can't catch every word, and the project is new. <em>Take: promising and free; expect some setup and rough edges.</em></li>
+<li><strong><a href="https://github.com/geoguy89/censarr">Cens-arr</a></strong> (a different project with a similar name) also listens with Whisper, then checks the result against the subtitles. It adds a "Censored" audio track for Plex or Jellyfin and can clean new episodes on its own. It's <a href="https://ca.unraid.net/apps/cens-arr-0waa8m40rcnahc">in Unraid's app store</a>. <em>Take: a careful approach; best for people already running Sonarr.</em></li>
+</ul>
+<h2>Desktop apps</h2>
+<ul>
+<li><strong><a href="https://apextech2.gumroad.com/l/rhhea/landing/embed">DialogSafe</a></strong> is a Windows and Mac app that listens to a video on your own computer and adds a clean audio track. Its sales page lists a one-time $19 price with the first three videos free. <em>Take: simple if you clean the odd movie by hand; it works one file at a time, not on a whole library.</em></li>
+</ul>
+<h2>Plex apps that filter while you watch</h2>
+<ul>
+<li><strong>Pure Stream</strong> is an Android app that plays your Plex library and mutes words using the subtitles. Its store listing describes filter levels, custom word lists and separate settings per profile (<a href="https://www.appbrain.com/app/pure-stream/com.purestream">AppBrain</a>, <a href="https://apkpure.com/pure-stream/com.purestream">APKPure</a>). <em>Take: no server work needed, but the filter only works inside that app, so it won't help on a TV that uses the regular Plex app.</em></li>
+</ul>
+<h2>Filters for streaming services (not Plex)</h2>
+<p>These filter Netflix, Prime Video and similar services. They don't filter the movies on your own Plex server.</p>
+<ul>
+<li><strong><a href="https://www.vidangel.com/">VidAngel</a></strong> filters titles on Netflix, Prime Video, Paramount+ and others. Since its <a href="https://kmyu.tv/news/local/vidangel-settles-4-year-legal-battle-with-disney-warner-bros-for-99-million">2020 settlement</a>, it no longer filters Disney or Warner Bros. titles. <em>Take: a good fit if your family mostly streams; it's a monthly subscription.</em></li>
+<li><strong><a href="https://www.enjoymoviesyourway.com/">Enjoy Movies Your Way</a></strong> connects to Netflix, Disney+, Max, Prime Video and more on Roku, Fire TV, phones and Chrome. Its site lists a free plan and a $7.99 a month Premium plan. <em>Take: the widest list of services; it doesn't cover home video files.</em></li>
+<li><strong>ClearPlay</strong> works mainly as a Chrome browser extension for selected titles on some streaming services (<a href="https://learnofchrist.com/resources/clearplay">review</a>). <em>Take: check its current title list before paying.</em></li>
+</ul>
+<h2>A box for the TV</h2>
+<ul>
+<li><strong><a href="https://www.tvbgone.com/product-category/tvguardian/tvguardian-lt/">TVGuardian</a></strong> reads the closed captions and mutes the TV when it sees a word on its list. It has no subscription. <em>Take: no computer needed, but it relies on captions, mutes a whole sentence rather than one word, and only covers the TV it's connected to.</em></li>
+</ul>
+<h2>CleanCut Suite</h2>
+<p>CleanCut Suite is the one we make: an all-in-one media manager and profanity filter for Plex. It's one app that runs on an always-on computer at home, next to Plex (for example a mini-PC or a NAS running CasaOS or ZimaOS).</p>
+<ul>
+<li><strong>What it does:</strong> it adds a clean audio track to the movies and shows already on your Plex, with the swear words muted. The original audio stays inside each file as a backup track. It reads the subtitles and can also listen to the audio, on your own server, when the subtitles miss a word. Nothing is uploaded.</li>
+<li><strong>How kids see it:</strong> it labels each clean title <strong>Kid Safe</strong> in Plex, so a child's profile can be set to show only those titles, within the age limit you pick.</li>
+<li><strong>Media manager (Suite):</strong> it can also find and add new movies and shows, like Radarr, Sonarr and a download client in one app, with an optional built-in VPN that has a kill switch. It works with sources you add yourself; none are included or enabled by default, and you're responsible for what you download.</li>
+<li><strong>Price:</strong> CleanCut Cleaner (just the cleaning, for media you already have) is $2.99 once; CleanCut Suite (everything) is $5.99 once. These are launch prices: the price for new buyers goes up as features are added, and anyone who has bought keeps their license forever. No subscription, and free updates.</li>
+<li><strong>Free trial:</strong> 3 movies and 10 TV episodes, every feature, no card needed.</li>
+<li><strong>What you need:</strong> an always-on computer, Plex, and Plex Pass if you want to lock kid profiles to clean titles (see below).</li>
+</ul>
+<p><em>Take: the most hands-off option for a Plex family with several TVs. Like every tool here, it can still miss a mumbled word.</em> More on the <a href="https://shop.harrelsons.org/cleancut/">CleanCut Suite page</a>.</p>
+<h2>Quick comparison</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Works on</th>
+<th>Finds words by</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cleanvid</td>
+<td>Any Plex app (cleaned file)</td>
+<td>Subtitles</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>Censorarr / Cens-arr</td>
+<td>Any Plex app (clean track)</td>
+<td>Listening, plus subtitles</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>DialogSafe</td>
+<td>Any Plex app (clean track)</td>
+<td>Listening</td>
+<td>One-time</td>
+</tr>
+<tr>
+<td>Pure Stream</td>
+<td>That Android app only</td>
+<td>Subtitles</td>
+<td>Free, paid upgrade</td>
+</tr>
+<tr>
+<td>VidAngel, Enjoy, ClearPlay</td>
+<td>Streaming services, not Plex</td>
+<td>Their own filters</td>
+<td>Monthly</td>
+</tr>
+<tr>
+<td>TVGuardian</td>
+<td>The TV it's plugged into</td>
+<td>Closed captions</td>
+<td>One-time</td>
+</tr>
+<tr>
+<td>CleanCut Suite</td>
+<td>Any Plex app (clean track)</td>
+<td>Subtitles, plus listening</td>
+<td>From $2.99 once</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Set up a clean kid profile in Plex</h2>
+<p>Muting is half the job. The other half is making sure your child only sees titles you're happy with. Plex calls a child's profile a <em>managed user</em>: a profile for someone without their own Plex account. Plex's <a href="https://support.plex.tv/articles/203948776-managed-users/">managed users</a> and <a href="https://support.plex.tv/articles/parental-controls/">parental controls</a> guides have the details.</p>
+<ol>
+<li><strong>Put a PIN on your own profile.</strong> Otherwise your child can switch to it. Plex notes a PIN is a convenience, not true security.</li>
+<li><strong>Add a profile for each child.</strong> In Plex on the web, open <strong>Settings → Plex Home</strong> and add a managed user.</li>
+<li><strong>Choose what they can see.</strong> Open the child's <strong>Restrictions</strong>. The quick choice is a <strong>Restriction Profile</strong>: <em>Younger Kid</em>, <em>Older Kid</em> or <em>Teen</em>. These go by age rating only, so a <em>Teen</em> profile still shows a PG-13 movie full of strong language.</li>
+<li><strong>To show only clean titles</strong>, set the Restriction Profile to <strong>None</strong> and save. Plex then shows label boxes (this part needs <strong>Plex Pass</strong>). Under <strong>Movies</strong> and <strong>TV Shows</strong>, put the label your tool uses (for CleanCut, <strong>Kid Safe</strong>) in the allow box. Plex only shows titles with that label.</li>
+<li><strong>Test it.</strong> Switch to the child's profile on your TV and check that only the titles you expect appear.</li>
+<li><strong>Pick the clean audio track</strong> if your tool adds one: in the Plex player, open the audio settings and choose it.</li>
+</ol>
+<h2>The honest bottom line</h2>
+<p>No filter catches every word, every time. If your family mostly uses Netflix and similar services, a streaming filter is the easy choice. If you have a Plex library and like tinkering, try the free tools. If you'd like it to run by itself on every TV in the house, that's why we built CleanCut Suite. Whichever you pick, watch a few titles yourself first.</p><p class="small" style="margin-top:36px">More: <a href="/cleancut/">CleanCut Suite</a> &middot; <a href="/cleancut/install/">Install guide</a> &middot; <a href="/cleancut/help/#guides">All guides</a></p></div></div>
+</main>
+<div class="cc-foot"><div class="wrap"><span>CleanCut Suite 1.3.4 &middot; by Harrelson Products and Services</span>
+<span><a href="/cleancut/install/">Install</a> &middot; <a href="/cleancut/downloads/">Downloads</a> &middot; <a href="/cleancut/remote/">From your phone</a> &middot;
+<a href="/cleancut/help/">Help</a> &middot; <a href="/cleancut/lost-key/">Lost your key?</a> &middot;
+<a href="/cleancut/refunds/">Refunds</a> &middot; <a href="/cleancut/license/">License</a> &middot;
+<a href="/legal/terms/">Terms</a> &middot; <a href="/legal/privacy/">Privacy</a></span>
+<span class="plex">CleanCut Suite is not affiliated with or endorsed by Plex Inc.</span></div></div>
+<script src="/cleancut/cleancut.v1.js?v=31f9e755" defer></script>
+</body>
+</html>

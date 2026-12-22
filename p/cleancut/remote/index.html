@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Use CleanCut from your phone, at home or away</title>
+<meta name="description" content="Step by step for beginners: open CleanCut on your phone, reach it from anywhere with the free Tailscale app, and connect phone apps such as Helmarr and nzb360.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://shop.harrelsons.org/cleancut/remote/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CleanCut Suite">
+<meta property="og:title" content="Use CleanCut from your phone, at home or away">
+<meta property="og:description" content="Step by step for beginners: open CleanCut on your phone, reach it from anywhere with the free Tailscale app, and connect phone apps such as Helmarr and nzb360.">
+<meta property="og:url" content="https://shop.harrelsons.org/cleancut/remote/">
+<meta property="og:image" content="https://shop.harrelsons.org/cleancut/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CleanCut Suite: an all-in-one media manager and profanity filter for Plex">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/cleancut/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/cleancut/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/cleancut/cleancut.v1.css?v=658e3d3b">
+</head>
+<body>
+<header class="cc-top"><div class="wrap"><a class="brand" href="/cleancut/" aria-label="CleanCut Suite home">
+<picture><source srcset="/cleancut/logo-dark.svg" media="(prefers-color-scheme: dark)">
+<img src="/cleancut/logo-light.svg" alt="CleanCut Suite" width="148" height="28"></picture></a><nav aria-label="CleanCut Suite"><a href="/cleancut/#features">Features</a><a href="/cleancut/install/">Install</a><a class="wide" href="/cleancut/remote/">From your phone</a><a href="/cleancut/help/">Help</a><a class="btn sm" href="/cleancut/#price"><span>Buy &middot; from <span data-cc-price="cleancut-cleaner">$2.99</span></span></a></nav></div></header>
+<main>
+<div class="wrap"><div class="doc"><h1>Use CleanCut from your phone, at home or away</h1>
+<p>CleanCut's dashboard (its page in your web browser) works on a phone, so you can check on
+things, find a movie, or approve your kids' requests from the couch or from the other side of
+the country. This guide shows you how, one step at a time. You don't need any experience with
+Linux, CasaOS or home servers.</p>
+<p><strong>In short</strong></p>
+<ul>
+<li><strong>At home</strong> there's nothing to set up: open CleanCut in your phone's browser.</li>
+<li><strong>Away from home</strong>, the free <strong>Tailscale</strong> app links your phone to your server privately. You
+  set it up once, in about 15 minutes, with no changes to your router.</li>
+<li><strong>Phone apps</strong> such as <strong>Helmarr</strong> (iPhone and iPad with iOS 26 or later) and <strong>nzb360</strong>
+  (Android) are optional. CleanCut can let them in with one switch, and shows you exactly what to
+  copy into them.</li>
+<li>This guide is about <strong>managing</strong> CleanCut. <strong>Watching</strong> your movies away from home happens in
+  the Plex app, which needs <strong>Plex Pass</strong> or Plex's <strong>Remote Watch Pass</strong> for that; see
+  <a href="https://www.plex.tv">plex.tv</a>.</li>
+</ul>
+<p><strong>On this page</strong></p>
+<ol>
+<li><a href="#words">Words you'll see</a></li>
+<li><a href="#at-home">At home: open CleanCut on your phone</a></li>
+<li><a href="#tailscale">Away from home: set up Tailscale</a></li>
+<li><a href="#phone-apps">Phone apps: Helmarr, nzb360 and similar</a></li>
+<li><a href="#seerr">Family requests with Seerr (optional)</a></li>
+<li><a href="#safety">Is this safe?</a></li>
+<li><a href="#problems">If something doesn't work</a></li>
+</ol>
+<hr />
+<h2><a id="words"></a>Words you'll see</h2>
+<p>Each word is explained again where it first comes up.</p>
+<ul>
+<li><strong>Server</strong>: the computer at home that runs CleanCut all day.</li>
+<li><strong>Dashboard</strong>: CleanCut's page in your web browser, at <code>http://&lt;your-server&gt;:8585</code>.</li>
+<li><strong>IP address</strong>: a device's number address on your home network, such as <code>192.168.1.50</code>.</li>
+<li><strong>Port</strong>: the number after the colon in an address, such as <code>:8585</code>. It tells the server which
+  app you want.</li>
+<li><strong>Tailscale</strong>: a free app that makes a private, encrypted link between your own devices, so
+  your phone can reach your server from anywhere.</li>
+<li><strong>Tailscale name</strong>: the name Tailscale gives your server, such as <code>casaos</code>. You use it in
+  addresses instead of the IP address.</li>
+<li><strong>API key</strong>: a long password that lets one app talk to another. Keep it private.</li>
+<li><strong>Path</strong> (also called <strong>URL base</strong>): the part of an address after the port, such as <code>/sonarr</code>.
+  It tells CleanCut which built-in app a phone app wants.</li>
+<li><strong>SSL</strong> (or <strong>HTTPS</strong>): a setting in phone apps for encrypted web addresses. Leave it <strong>off</strong>
+  for CleanCut. Tailscale already encrypts the connection when you're away from home.</li>
+</ul>
+<hr />
+<h2><a id="at-home"></a>At home: open CleanCut on your phone</h2>
+<p>This takes about two minutes and needs nothing new.</p>
+<ol>
+<li>Make sure your phone is connected to your <strong>home Wi-Fi</strong>.</li>
+<li>Open your phone's web browser (Safari on iPhone, Chrome on Android).</li>
+<li>Type CleanCut's address, the same one you use on your computer, for example
+   <code>http://192.168.1.50:8585</code>. Type the whole thing, including <code>http://</code> at the start and <code>:8585</code>
+   at the end. (If you changed CleanCut's port in your app store, use that number instead of 8585.)</li>
+<li>Sign in with your <strong>parent password</strong>.</li>
+<li>To see all of CleanCut's pages, tap the <strong>»</strong> arrows at the top left, next to the CleanCut
+   logo. The page list slides open: <em>Home</em>, <em>Find something to watch</em>, <em>Downloads</em>, and so on.</li>
+<li>Optional: put it on your home screen so it opens like an app.<ul>
+<li><strong>iPhone (Safari):</strong> tap the <strong>Share</strong> button (the square with an arrow; on newer iPhones,
+  tap <strong>⋯</strong> first, then <strong>Share</strong>), then <strong>Add to Home Screen</strong>.</li>
+<li><strong>Android (Chrome):</strong> tap the <strong>⋮</strong> menu at the top right, then <strong>Add to Home screen</strong>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>The kids' page.</strong> CleanCut's <strong>Kids &amp; Plex</strong> page shows a link that ends in <code>/?kids</code>. Open it on
+your child's tablet and add it to the home screen the same way. Your kids can search and ask for
+titles there, and nothing else. You approve or decline on the <strong>Requests</strong> page.</p>
+<p><strong>On Umbrel,</strong> does the tablet (or a phone app) get Umbrel's own sign-in page first? Right-click the
+CleanCut icon on the Umbrel home screen, choose <strong>Settings</strong>, and switch off <strong>Require Umbrel login</strong>.
+CleanCut still asks for your parent password on everything except the kids' page.</p>
+<hr />
+<h2><a id="tailscale"></a>Away from home: set up Tailscale</h2>
+<p><strong>What it is.</strong> Your home network is private: from outside, nobody can reach your server,
+including you. <strong>Tailscale</strong> is a free app that fixes that safely. You install it on your server
+and on your phone and sign in to both with the same account. From then on, your phone can reach
+your server from anywhere, as if you were at home. The link between them is encrypted (scrambled
+so nobody else can read it).</p>
+<p><strong>What it isn't.</strong> Tailscale is a different thing from a VPN service you might pay for. A VPN
+service keeps your home internet address private when CleanCut downloads (that's optional).
+Tailscale only connects your own devices to each other. If you use both, they work side by side.</p>
+<p><strong>What it costs.</strong> Tailscale's <em>Personal</em> plan is free for personal, non-business use.</p>
+<p><strong>Before you start</strong>, open CasaOS (or your server's app store) on a computer, and keep your phone
+nearby.</p>
+<h3>Part 1: make a Tailscale account (2 minutes)</h3>
+<ol>
+<li>Go to <a href="https://tailscale.com">tailscale.com</a> and click <strong>Get Started</strong>.</li>
+<li>Sign up with an account you already have: Google, Microsoft or Apple all work. Remember which
+   one you picked: you'll use the same one on your server and on your phone.</li>
+</ol>
+<h3>Part 2: put Tailscale on your server (5 minutes, once)</h3>
+<p><strong>CasaOS, ZimaOS or Umbrel:</strong> Tailscale is in the official App Store.</p>
+<ol>
+<li>Open CasaOS (or ZimaOS, or Umbrel) in your browser, open the <strong>App Store</strong>, search for <strong>Tailscale</strong>, and
+   click <strong>Install</strong>.</li>
+<li>When it's installed, click the <strong>Tailscale</strong> icon on the home screen. Tailscale's own page opens
+   in a new tab.</li>
+<li>Click <strong>Log in</strong> and sign in with the Tailscale account from Part 1. When you're back on
+   Tailscale's page, it shows your server as connected.</li>
+</ol>
+<p><strong>Or with two commands</strong> (if the Tailscale page doesn't offer to sign in, or you prefer it). It
+takes about two minutes.</p>
+<ol>
+<li>Open a terminal on your server, the same way you did to install CasaOS: on the server's own
+   screen and keyboard, or from your computer with <code>ssh</code> (see
+   <a href="https://shop.harrelsons.org/cleancut/install/#get-casaos">Don't have CasaOS yet?</a> in the
+   install guide).</li>
+<li>
+<p>Type this command and press Enter. It downloads and installs Tailscale:</p>
+<div class="highlight"><div class="codebox"><button type="button" class="copy" hidden>Copy</button><pre tabindex="0"><span></span><code>curl -fsSL https://tailscale.com/install.sh | sh
+</code></pre></div></div>
+</li>
+<li>
+<p>Type this command and press Enter. If it asks for your password, type it (nothing shows on
+   screen while you type; that's normal) and press Enter:</p>
+<div class="highlight"><div class="codebox"><button type="button" class="copy" hidden>Copy</button><pre tabindex="0"><span></span><code>sudo tailscale up
+</code></pre></div></div>
+</li>
+<li>
+<p>It shows a link starting with <code>https://login.tailscale.com</code>. Open that link on any phone or
+   computer and sign in with the Tailscale account from Part 1. The terminal says <em>Success</em> when
+   it's done, and you can close it.</p>
+</li>
+</ol>
+<p><strong>Unraid, Synology or TrueNAS:</strong> Tailscale is in your server's app store too (Unraid: the <em>Apps</em>
+tab; Synology: <em>Package Center</em>; TrueNAS: <em>Apps</em>). Install it and follow its sign-in steps.
+Tailscale's own guide for each one is at
+<a href="https://tailscale.com/docs/integrations/nas">tailscale.com/docs/integrations/nas</a>.</p>
+<p><strong>Windows or Mac:</strong> on the computer that runs CleanCut, install Tailscale from
+<a href="https://tailscale.com/download">tailscale.com/download</a> and sign in.</p>
+<p><strong>Raspberry Pi or other Linux:</strong> open a terminal (a window where you type commands) and type
+these two commands, pressing Enter after each one. Then open the link it shows to sign in.</p>
+<div class="highlight"><div class="codebox"><button type="button" class="copy" hidden>Copy</button><pre tabindex="0"><span></span><code>curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up
+</code></pre></div></div>
+<p><strong>Recommended: stop Tailscale from signing your server out.</strong> For safety, Tailscale asks each
+device to sign in again every few months. That's fine for a phone, but your server is usually
+out of sight, so turn it off for the server:</p>
+<ol>
+<li>Go to <a href="https://login.tailscale.com/admin/machines">login.tailscale.com/admin/machines</a> and
+   sign in. This is the list of your devices (Tailscale calls them <em>machines</em>).</li>
+<li>Find your server's row and click the <strong>⋯</strong> menu at the far right of it.</li>
+<li>Choose <strong>Disable key expiry</strong>.</li>
+</ol>
+<h3>Part 3: put Tailscale on your phone (3 minutes)</h3>
+<ol>
+<li>Install <strong>Tailscale</strong> from the App Store (iPhone) or Google Play (Android).</li>
+<li>Open it and sign in with the <strong>same account</strong> you used for the server.</li>
+<li>Your phone asks whether Tailscale may add a VPN configuration. Allow it: that's how Tailscale
+   makes its private link.</li>
+<li>Make sure Tailscale is switched <strong>on</strong> in the app.</li>
+</ol>
+<p>Good to know: a phone runs one VPN app at a time. If you use another VPN app on your phone, turn
+it off while you use Tailscale.</p>
+<h3>Part 4: open CleanCut from anywhere</h3>
+<ol>
+<li><strong>Find your server's Tailscale name.</strong> Open the Tailscale app on your phone. It lists your
+   devices by name, and your server is one of them, for example <code>casaos</code>. (The same list is at
+   <a href="https://login.tailscale.com/admin/machines">login.tailscale.com/admin/machines</a>.)</li>
+<li><strong>Open CleanCut with that name.</strong> In your phone's browser, type
+   <code>http://&lt;your server's Tailscale name&gt;:8585</code>, for example <code>http://casaos:8585</code>. Sign in with
+   your parent password.</li>
+<li><strong>Name won't open?</strong> Use the server's <strong>Tailscale address</strong> instead. It's four numbers that
+   start with <code>100.</code>, shown next to the server in the same list, for example
+   <code>http://100.101.102.103:8585</code>.</li>
+<li><strong>Test it away from home.</strong> Turn off Wi-Fi on your phone for a moment so it uses mobile data,
+   and open the address again. If CleanCut opens, you're done.</li>
+<li><strong>Save it.</strong> Add this address to your home screen (see the steps above). It works at home too,
+   as long as Tailscale is switched on, so it can be the only bookmark you need.</li>
+</ol>
+<p>You'll find a short version of these steps inside CleanCut: <strong>Settings → Connection → Remote
+access</strong>.</p>
+<hr />
+<h2><a id="phone-apps"></a>Phone apps: Helmarr, nzb360 and similar</h2>
+<p><strong>Do I need this?</strong> No. CleanCut's own pages already do everything in your phone's browser. This
+part is for people who like a dedicated phone app.</p>
+<p><strong>What's behind CleanCut.</strong> If you let CleanCut find and download new titles (it's optional),
+five well-known apps run behind its simple pages. People usually install and connect them by hand:</p>
+<ul>
+<li><strong>Radarr</strong> finds movies.</li>
+<li><strong>Sonarr</strong> does the same for TV shows.</li>
+<li><strong>Prowlarr</strong> keeps the list of search sites you added.</li>
+<li><strong>qBittorrent</strong> does the downloading.</li>
+<li><strong>Bazarr</strong> fetches subtitles.</li>
+</ul>
+<p>CleanCut sets them all up for you and keeps them out of sight. Phone apps such as <strong>Helmarr</strong>
+(iPhone and iPad with iOS 26 or later) and <strong>nzb360</strong> (Android) are made to talk to these apps
+directly. Both are free to download, with paid upgrades for extra features; their store pages
+have the details. Other phone apps made for Sonarr and Radarr connect the same way. On an older
+iPhone, use CleanCut's own pages in Safari instead (see <em>At home</em> above).</p>
+<p>Everything you add through a phone app is still cleaned before your kids can see it.</p>
+<h3>Step 1: switch on phone apps in CleanCut</h3>
+<ol>
+<li>Open CleanCut (on your phone or computer) and sign in.</li>
+<li>Open the page list (on a phone, tap the <strong>»</strong> arrows at the top left, next to the CleanCut
+   logo). Under <strong>Setup</strong>, choose <strong>Settings</strong>.</li>
+<li>Open the <strong>Connection</strong> tab. On a phone, swipe the row of tabs to the left if you don't see it.</li>
+<li>Scroll down to <strong>Phone apps and request services</strong>.</li>
+<li>Switch on <strong>Allow phone apps and request services</strong>. CleanCut says <em>Turned on.</em></li>
+</ol>
+<h3>Step 2: see what to copy</h3>
+<p>As soon as the switch is on, CleanCut shows everything a phone app asks for:</p>
+<ul>
+<li>A line that starts <em>In your app, add each service with</em> and gives the <strong>Host</strong> (your server's
+  address) and the <strong>Port</strong>. The host is the address you used to open CleanCut, so if you opened
+  it with your Tailscale name, the Tailscale name is shown.</li>
+<li>A table with one row per service: <strong>Service</strong>, <strong>Path</strong> and <strong>API key / login</strong>.</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Path</th>
+<th>What to paste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sonarr (TV shows)</td>
+<td><code>/sonarr</code></td>
+<td>its API key</td>
+</tr>
+<tr>
+<td>Radarr (Movies)</td>
+<td><code>/radarr</code></td>
+<td>its API key</td>
+</tr>
+<tr>
+<td>Prowlarr (Search sites)</td>
+<td><code>/prowlarr</code></td>
+<td>its API key</td>
+</tr>
+<tr>
+<td>Bazarr (Subtitles)</td>
+<td><code>/bazarr</code></td>
+<td>its API key</td>
+</tr>
+<tr>
+<td>qBittorrent (Downloads)</td>
+<td><code>/qbittorrent</code></td>
+<td>username <code>admin</code> and the password shown</td>
+</tr>
+</tbody>
+</table></div>
+<p>API keys are long. Copy and paste them rather than typing them, and copy the whole key.</p>
+<h3>Step 3: add the services to your phone app</h3>
+<p>In your phone app, add each service and pick the matching type (Sonarr, Radarr and so on). Phone
+apps ask for the address in one of two ways:</p>
+<ul>
+<li><strong>One address box:</strong> type it all together, as <code>http://&lt;host&gt;:&lt;port&gt;&lt;path&gt;</code>. For example
+  <code>http://192.168.1.50:8585/sonarr</code>.</li>
+<li><strong>Separate boxes:</strong> type the host and the port in their own boxes, and the path (for example
+  <code>/sonarr</code>) in the box called <em>URL base</em> or <em>path</em>.</li>
+</ul>
+<p>Then paste that service's API key (for qBittorrent: username <code>admin</code> and the password from the
+table), and leave <strong>SSL</strong> or <strong>HTTPS</strong> switched <strong>off</strong>.</p>
+<p><strong>Helmarr (iPhone and iPad with iOS 26 or later):</strong></p>
+<ol>
+<li>Open Helmarr and add a new service. Choose <strong>Sonarr</strong>.</li>
+<li>Address: <code>http://&lt;host&gt;:&lt;port&gt;/sonarr</code>, for example <code>http://192.168.1.50:8585/sonarr</code>. Paste
+   the Sonarr API key.</li>
+<li>Repeat for <strong>Radarr</strong> (<code>/radarr</code>), <strong>Prowlarr</strong> (<code>/prowlarr</code>) and <strong>qBittorrent</strong>
+   (<code>/qbittorrent</code>, username <code>admin</code> and the password from the table). Add <strong>Bazarr</strong>
+   (<code>/bazarr</code>) too if you like.</li>
+<li>For away from home, use your server's Tailscale name as the host, for example
+   <code>http://casaos:8585/radarr</code>. Helmarr can also keep two addresses for each service, one for
+   home and one for away, and switch between them by itself.</li>
+</ol>
+<p>CleanCut's <strong>Settings → Connection</strong> page has these steps with your own details filled in, under
+<strong>Step by step: Helmarr</strong>.</p>
+<p><strong>nzb360 (Android):</strong></p>
+<ol>
+<li>Open nzb360's settings and add <strong>Sonarr</strong>: the address including the path
+   (<code>http://&lt;host&gt;:&lt;port&gt;/sonarr</code>) and the Sonarr API key.</li>
+<li>Add <strong>Radarr</strong>, <strong>Prowlarr</strong>, <strong>Bazarr</strong> and <strong>qBittorrent</strong> the same way, each with its own
+   path. qBittorrent uses username <code>admin</code> and the password from the table.</li>
+<li>For away from home, use the Tailscale name as the host. nzb360 can also switch between a home
+   address and an away address by itself.</li>
+</ol>
+<p><strong>Use the Tailscale name everywhere</strong> if you'd rather set things up once: with Tailscale switched
+on, the same addresses work at home and away.</p>
+<p><strong>Please don't change the built-in apps' settings</strong> through a phone app (quality profiles,
+folders, download clients). CleanCut set those up and keeps them working; changes there can
+break its automatic setup. Adding, searching and checking on titles is exactly what phone apps
+are for.</p>
+<hr />
+<h2><a id="seerr"></a>Family requests with Seerr (optional)</h2>
+<p>CleanCut already has a request page for your kids (see <em>At home</em> above), and that's enough for
+most families. <strong>Seerr</strong> is a separate, free app where family members sign in and ask for
+movies and shows, and you approve them. It's for people who already use it or want more than
+CleanCut's kids' page. You install Seerr yourself: see <a href="https://docs.seerr.dev">docs.seerr.dev</a>.</p>
+<p>To connect Seerr to CleanCut:</p>
+<ol>
+<li>In CleanCut, switch on <strong>Allow phone apps and request services</strong> (Step 1 above).</li>
+<li>In Seerr, open <strong>Settings → Services</strong> and press <strong>Add Radarr Server</strong>. Fill it in like this:<ul>
+<li><strong>Default Server</strong>: tick it. Seerr only sends requests to a server marked as default.</li>
+<li><strong>Server Name</strong>: any name you like, for example <code>CleanCut Movies</code>.</li>
+<li><strong>Hostname or IP Address</strong>: your server's IP address, for example <code>192.168.1.50</code>.</li>
+<li><strong>Port</strong>: the port CleanCut shows (usually <code>8585</code>).</li>
+<li><strong>Use SSL</strong>: leave it off.</li>
+<li><strong>API Key</strong>: the Radarr API key from CleanCut.</li>
+<li><strong>URL Base</strong>: <code>/radarr</code>.</li>
+</ul>
+</li>
+<li>Press <strong>Test</strong>. When Seerr says the connection worked, its <strong>Quality Profile</strong> and
+   <strong>Root Folder</strong> lists fill in (they stay empty until you test). Under <strong>Quality Profile</strong>,
+   choose <strong>CleanCut</strong>. Under <strong>Root Folder</strong>, choose <code>/data/media/movies</code>. Then press
+   <strong>Add Server</strong>.</li>
+<li>Press <strong>Add Sonarr Server</strong> and fill it in the same way: tick <strong>Default Server</strong>, use the
+   <strong>Server Name</strong> <code>CleanCut TV</code>, the same host and port, <strong>Use SSL</strong> off, the Sonarr API key and
+   the <strong>URL Base</strong> <code>/sonarr</code>. Press <strong>Test</strong>. Under <strong>Quality Profile</strong>, choose <strong>CleanCut</strong>.
+   Under <strong>Root Folder</strong>, choose <code>/data/media/tv</code>. Then press <strong>Add Server</strong>.</li>
+</ol>
+<p>Requests you approve in Seerr are cleaned like everything else. CleanCut's <strong>Settings → Connection</strong> page shows these steps with your own details
+filled in, under <strong>Step by step: Seerr (family requests)</strong>.</p>
+<hr />
+<h2><a id="safety"></a>Is this safe?</h2>
+<p>Yes. Here's why, in plain words.</p>
+<ul>
+<li><strong>No router changes, nothing opened to the internet.</strong> You never need to "open ports" or set
+  up "port forwarding" on your router (that means making your server reachable by anyone on the
+  internet). Tailscale doesn't need it, and we don't recommend it.</li>
+<li><strong>Only your own devices.</strong> Tailscale only links devices that are signed in to your account.
+  Only add your own phones, tablets and computers, and don't share your Tailscale sign-in. If a
+  phone is lost, remove it from your device list at
+  <a href="https://login.tailscale.com/admin/machines">login.tailscale.com/admin/machines</a>.</li>
+<li><strong>Everything still needs its key or password.</strong> The dashboard needs your parent password. Each
+  built-in app needs its API key, or the <code>admin</code> password for qBittorrent. Keep these private,
+  like any password.</li>
+<li><strong>Phone app access is off until you switch it on</strong>, and you can switch it off again at any time
+  with the same switch. While it's off, the built-in apps can't be reached from other devices.</li>
+<li><strong>It doesn't change how CleanCut downloads.</strong> If you use a VPN for downloading, it still
+  carries all of it, and downloading stops if the VPN drops.</li>
+</ul>
+<hr />
+<h2><a id="problems"></a>If something doesn't work</h2>
+<p><strong>CleanCut won't open away from home</strong></p>
+<ol>
+<li>Check that Tailscale is switched <strong>on</strong> in the app on your phone.</li>
+<li>Check that your phone and your server are signed in to the <strong>same</strong> Tailscale account, and
+   that the server shows in the device list in the Tailscale app.</li>
+<li>Check the address: it starts with <code>http://</code> and ends with <code>:8585</code> (or your own port).</li>
+<li>Try the server's Tailscale address (the one that starts with <code>100.</code>) instead of its name.</li>
+<li>Is the server switched on and awake? Tailscale can only reach it while it's running.</li>
+</ol>
+<p><strong>A phone app says "Phone app access is off"</strong></p>
+<p>The switch in Step 1 is off. Turn on <strong>Allow phone apps and request services</strong> in
+<strong>Settings → Connection</strong>, wait a few seconds, and try again.</p>
+<p><strong>A phone app can't connect</strong></p>
+<ol>
+<li>Check the path is included (<code>/sonarr</code>, <code>/radarr</code> ...), the port is the one CleanCut shows, and
+   SSL is off.</li>
+<li>Copy the API key again, making sure you copy all of it.</li>
+<li>For qBittorrent, the username is <code>admin</code> and the password is the one in CleanCut's table.</li>
+<li>Away from home, check Tailscale is switched on on your phone.</li>
+</ol>
+<p><strong>Still stuck?</strong> The help page has more under
+<a href="https://shop.harrelsons.org/cleancut/help/#remote"><em>Using CleanCut away from home, and phone apps like Helmarr and nzb360</em></a>. Inside CleanCut, the <strong>Help</strong> page has a <strong>Run
+check-up</strong> button that tests everything at once and links straight to the right fix.</p></div></div>
+</main>
+<div class="cc-foot"><div class="wrap"><span>CleanCut Suite 1.3.4 &middot; by Harrelson Products and Services</span>
+<span><a href="/cleancut/install/">Install</a> &middot; <a href="/cleancut/downloads/">Downloads</a> &middot; <a href="/cleancut/remote/">From your phone</a> &middot;
+<a href="/cleancut/help/">Help</a> &middot; <a href="/cleancut/lost-key/">Lost your key?</a> &middot;
+<a href="/cleancut/refunds/">Refunds</a> &middot; <a href="/cleancut/license/">License</a> &middot;
+<a href="/legal/terms/">Terms</a> &middot; <a href="/legal/privacy/">Privacy</a></span>
+<span class="plex">CleanCut Suite is not affiliated with or endorsed by Plex Inc.</span></div></div>
+<script src="/cleancut/cleancut.v1.js?v=31f9e755" defer></script>
+</body>
+</html>

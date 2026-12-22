@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install CleanCut Suite</title>
+<meta name="description" content="Step-by-step install for CasaOS, ZimaOS, Umbrel, Unraid, Synology, TrueNAS, QNAP, Raspberry Pi and Mac, with Windows in early access.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://shop.harrelsons.org/cleancut/install/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CleanCut Suite">
+<meta property="og:title" content="Install CleanCut Suite">
+<meta property="og:description" content="Step-by-step install for CasaOS, ZimaOS, Umbrel, Unraid, Synology, TrueNAS, QNAP, Raspberry Pi and Mac, with Windows in early access.">
+<meta property="og:url" content="https://shop.harrelsons.org/cleancut/install/">
+<meta property="og:image" content="https://shop.harrelsons.org/cleancut/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CleanCut Suite: an all-in-one media manager and profanity filter for Plex">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/cleancut/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/cleancut/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/cleancut/cleancut.v1.css?v=658e3d3b">
+</head>
+<body>
+<header class="cc-top"><div class="wrap"><a class="brand" href="/cleancut/" aria-label="CleanCut Suite home">
+<picture><source srcset="/cleancut/logo-dark.svg" media="(prefers-color-scheme: dark)">
+<img src="/cleancut/logo-light.svg" alt="CleanCut Suite" width="148" height="28"></picture></a><nav aria-label="CleanCut Suite"><a href="/cleancut/#features">Features</a><a href="/cleancut/install/">Install</a><a class="wide" href="/cleancut/remote/">From your phone</a><a href="/cleancut/help/">Help</a><a class="btn sm" href="/cleancut/#price"><span>Buy &middot; from <span data-cc-price="cleancut-cleaner">$2.99</span></span></a></nav></div></header>
+<main>
+<div class="wrap"><div class="doc"><h1>Install CleanCut Suite</h1><div class="files"><a class="btn ghost sm" href="/cleancut/install/docker-compose.yml" download>docker-compose.yml</a><a class="btn ghost sm" href="/cleancut/install/docker-compose.cleaner.yml" download>docker-compose.cleaner.yml (Cleaner)</a><a class="btn ghost sm" href="/cleancut/install/casaos-app.yaml" download>CasaOS app file</a><a class="btn ghost sm" href="/cleancut/install/unraid-clean-media.xml" download>Unraid template</a></div>
+<p>This guide takes you from nothing to your first clean movie. You don't need any experience with
+Linux, CasaOS, Umbrel, Docker or home servers. Start at the top and follow along: every step says what
+you will see and where to click, and every technical word is explained the first time it shows up.</p>
+<p><strong>How long it takes:</strong> on a server that already runs CasaOS, ZimaOS or Umbrel, and Plex, about ten minutes
+from the app store. Starting with a computer that has nothing on it yet? Plan an evening: most of
+that is waiting while things download.</p>
+<p><strong>On this page</strong></p>
+<ol>
+<li><a href="#before-you-start">Before you start</a>: a quick checklist, what you need in plain words, and
+   <a href="#get-casaos">how to get CasaOS or ZimaOS</a> if your server doesn't have one yet</li>
+<li><a href="#find-your-address">Find your server's address</a></li>
+<li><a href="#casaos">Install on CasaOS or ZimaOS</a>: <a href="#store">add the CleanCut store</a> (easiest), or
+   <a href="#paste-file">paste the app file</a></li>
+<li><a href="#umbrel">Install on Umbrel</a></li>
+<li><a href="#your-library">Clean the movies and shows you already have</a></li>
+<li><a href="#setup-guide">Your first 10 minutes: the setup guide</a></li>
+<li><a href="#plex">Add your movies and shows to Plex</a></li>
+<li><a href="#phone">Use it from your phone or away from home</a></li>
+<li>Other systems: <a href="#unraid">Unraid</a>, <a href="#synology">Synology</a>, <a href="#truenas">TrueNAS</a>, <a href="#qnap">QNAP</a>,
+   <a href="#portainer">Portainer</a>, <a href="#linux">Raspberry Pi or any Linux</a>, <a href="#windows-mac">Mac, or Windows</a> (Windows in early access), and
+   <a href="#cleaner">the CleanCut Cleaner file</a></li>
+<li><a href="#experienced">For experienced users</a>, <a href="#gpu">graphics cards</a>, <a href="#updating">updating</a> and
+   <a href="#help">help</a></li>
+</ol>
+<hr />
+<h2><a id="before-you-start"></a>Before you start</h2>
+<h3>Do you have these?</h3>
+<ul>
+<li><strong>A computer that stays on at home</strong>, such as a mini-PC, a Raspberry Pi 5 or a NAS (a
+  storage box for your home network).</li>
+<li><strong>A big drive</strong> for your movies and shows.</li>
+<li><strong>Plex</strong>, the free app your family watches on. Locking kid profiles to clean titles needs
+  <strong>Plex Pass</strong>, Plex's paid plan.</li>
+<li><strong>CasaOS, ZimaOS or Umbrel</strong> on that computer (or Unraid, Synology, TrueNAS or QNAP). No idea what
+  that means? <a href="#get-casaos">Start here</a>.</li>
+</ul>
+<p>Optional: a <strong>VPN</strong> subscription, only if you'd like CleanCut to find and download new titles too
+(see below).</p>
+<h3>What CleanCut is, in one minute</h3>
+<p>CleanCut is <strong>one app</strong> that runs on a computer in your home. It's a <strong>profanity filter for
+Plex</strong>: it mutes the swear words in the movies and shows on your Plex, stars them out in the
+subtitles, and labels clean titles <strong>Kid Safe</strong>, so your kids' Plex profiles only show titles that
+are clean and right for their age. You manage it from one page, the <strong>dashboard</strong>, in your web
+browser.</p>
+<p>How it finds the words: it reads the subtitles to see when each word is said. When a title has no
+subtitles, or the subtitles leave a word out, it can <strong>listen</strong> to the audio itself, right on your
+server. Nothing is uploaded anywhere. The original audio stays inside each file as a backup track,
+so you can always switch back.</p>
+<p><strong>Finding new titles is optional.</strong> If you'd like, CleanCut can also find and download new movies
+and shows from search sites you add yourself. It comes with no search sites switched on. For this
+part it uses well-known free tools that are built in, set up and connected for you, so you never
+need to open them:</p>
+<ul>
+<li><strong>Radarr</strong> finds movies and <strong>Sonarr</strong> finds TV shows.</li>
+<li><strong>Prowlarr</strong> keeps the list of search sites you added.</li>
+<li><strong>qBittorrent</strong> does the downloading.</li>
+<li><strong>Bazarr</strong> fetches subtitles (CleanCut uses these for cleaning, for the movies you already have
+  too).</li>
+<li><strong>An optional VPN with a kill switch</strong> keeps your home internet address private while CleanCut
+  downloads (explained below).</li>
+</ul>
+<h3>What you need, in plain words</h3>
+<ul>
+<li><strong>A server.</strong> A server is a computer that stays on at home, day and night. It doesn't need a
+  screen once it's set up. A small, quiet mini-PC works well. The minimum is a
+  <strong>Raspberry Pi 5 (4 GB)</strong> or <strong>any 64-bit Intel or AMD computer from the last 8 years or so,
+  with 4 GB of RAM</strong> (RAM is the computer's working memory). Cleaning only happens while it's
+  switched on and awake.</li>
+<li><strong>A big drive for your movies.</strong> Movies and shows take a lot of space, so they should go on a
+  large hard drive or SSD (a fast drive with no moving parts), not the small drive the system
+  runs on. If you can, keep CleanCut's settings folder on an SSD: it makes CleanCut quicker.</li>
+<li><strong>CasaOS or ZimaOS (recommended).</strong> Both are free, app-store-style home screens for that
+  computer, made by the same company. You open them in a web browser from your own laptop or
+  phone, and they let you install apps with a few clicks. Unraid, Synology, TrueNAS and QNAP have
+  their own app screens and work too.</li>
+<li><strong>Docker (CasaOS and ZimaOS handle it for you).</strong> Docker is the free engine that runs server
+  apps. Each app lives in its own sealed box, called a <strong>container</strong>, with everything it needs
+  inside. CleanCut is one container.</li>
+<li>
+<p><strong>Plex.</strong> Plex is what your family watches on: there are Plex apps for TVs, streaming
+  sticks, phones and tablets. It has two parts: <strong>Plex Media Server</strong>, which runs on your server,
+  and the <strong>Plex app</strong> on each screen. Install Plex Media Server before you start the setup guide
+  (on CasaOS and ZimaOS it's in the App Store, see <a href="#install-plex">the steps below</a>), open it once
+  and sign in with a free Plex account. Not on CasaOS or ZimaOS? Download Plex Media Server from
+  <a href="https://www.plex.tv/media-server-downloads/">plex.tv</a>, or install it from your NAS's app screen.
+  CleanCut labels each clean title <strong>Kid Safe</strong>, and your kids' Plex profiles can be set to show
+  only titles with that label.</p>
+<p><strong>Two things to know about Plex's paid plans:</strong> the kid-profile setting uses Plex's <em>label
+restrictions</em>, which Plex offers only when the account that owns your Plex server has
+<strong>Plex Pass</strong>. And watching your movies away from home needs <strong>Plex Pass</strong> or Plex's
+<strong>Remote Watch Pass</strong>. Watching at home is free, and CleanCut's cleaning works either way.</p>
+</li>
+<li>
+<p><strong>A VPN subscription (optional).</strong> You only need this if CleanCut will download new titles. A VPN
+  (virtual private network) is a paid service from another company that sends internet traffic
+  through a private, encrypted tunnel, so other computers see the VPN company's address instead of
+  your home's. It's recommended for downloading because it keeps your family's home address private.
+  CleanCut sends all its downloading through it, and its <strong>kill switch</strong> stops downloading if the VPN
+  ever drops. Your VPN company must support <strong>WireGuard</strong> or <strong>OpenVPN</strong> (the two standard ways a
+  VPN connects; most large VPN companies offer both).</p>
+</li>
+<li><strong>About 3 GB of internet download</strong> for CleanCut itself.</li>
+</ul>
+<h3><a id="get-casaos"></a>Don't have CasaOS or ZimaOS yet? Start here</h3>
+<p>Some small home servers (such as ZimaBoard and ZimaCube) come with CasaOS or ZimaOS already
+installed. If yours did, skip this part and go to <a href="#find-your-address">Find your server's address</a>.</p>
+<p>Otherwise, your server first needs <strong>Linux</strong>. Linux is a free operating system: the system that
+starts the computer, like Windows on a PC or macOS on a Mac. Most home servers use it. You set it
+up once, using your laptop and a memory card or USB stick. <strong>This erases whatever is on the
+server's drive (or card)</strong>, so use a computer you don't need anything from. If you can, connect
+the server to your router with a network cable: it's more reliable than Wi-Fi for a server.</p>
+<ol>
+<li><strong>Put Linux on the server.</strong> Pick the one that matches your server:<ul>
+<li><strong>Mini-PC, the easiest way: ZimaOS.</strong> ZimaOS comes from the company that makes CasaOS and
+  has an App Store built in, so you won't need to type any commands. It has a free version.
+  Follow ZimaOS's own guide at
+  <a href="https://www.zimaspace.com/docs/zimaos/how-to-install-zimaos">zimaspace.com</a>: you put
+  ZimaOS on a USB stick using your laptop, start the mini-PC from the stick (the guide shows
+  how), and it installs itself. When it's finished, it shows the server's address. Open that
+  address on your laptop, follow ZimaOS's short first-time setup, and skip ahead to
+  <a href="#casaos">Install on CasaOS or ZimaOS</a>.</li>
+<li><strong>Raspberry Pi.</strong> On your laptop, install the free <strong>Raspberry Pi Imager</strong> from
+  <a href="https://www.raspberrypi.com/software/">raspberrypi.com/software</a> and put the Pi's microSD
+  card in your laptop. In Imager, choose your Pi, then <strong>Raspberry Pi OS Lite (64-bit)</strong> (if
+  it's not in the first list, look in the other Raspberry Pi OS versions), then your microSD
+  card. When Imager offers to customise the system, type a username and password, and turn on
+  <strong>Enable SSH</strong> (a way to type commands on the Pi from your laptop). Write the username and
+  password down. Then press <strong>Write</strong> and confirm; Imager warns that the card will be erased,
+  which is expected. When it's done, put the card in the Pi and switch it on.</li>
+<li><strong>Mini-PC with Ubuntu Server</strong> (a free, widely used Linux). Follow Ubuntu's guide at
+  <a href="https://ubuntu.com/tutorials/install-ubuntu-server">ubuntu.com/tutorials/install-ubuntu-server</a>.
+  You put the installer on a USB stick, start the mini-PC from the stick, and answer a few
+  questions. When it asks you to choose a username and password, write them down. If it
+  offers to install the OpenSSH server, turn that on: it lets you type commands from your
+  laptop later.</li>
+</ul>
+</li>
+<li><strong>Raspberry Pi or Ubuntu: add CasaOS.</strong> First open the <strong>terminal</strong>, a window where you type
+   commands instead of clicking. The easiest way: plug a screen and keyboard into the server, wait
+   for it to start, and sign in with your username and password. The black screen with a blinking
+   cursor is the terminal. (If you turned on SSH, you can use your laptop instead: open
+   <strong>PowerShell</strong> on Windows or <strong>Terminal</strong> on Mac, type <code>ssh yourname@&lt;server address&gt;</code> with your
+   own username, press Enter, type <code>yes</code> if it asks whether to continue connecting, then type your
+   password.)</li>
+<li>
+<p>Type this exactly, then press <strong>Enter</strong>. It's CasaOS's official installer:</p>
+<div class="highlight"><div class="codebox"><button type="button" class="copy" hidden>Copy</button><pre tabindex="0"><span></span><code>curl -fsSL https://get.casaos.io | sudo bash
+</code></pre></div></div>
+</li>
+<li>
+<p>When it asks for your password, type it and press <strong>Enter</strong>. Nothing appears on screen while
+   you type; that's normal. The install takes a few minutes.</p>
+</li>
+<li>When it finishes, it shows an address and the line <em>Open your browser and visit the above
+   address.</em> Write the address down, then open it on your laptop or phone. The first time,
+   CasaOS shows <strong>Welcome to CasaOS</strong>: press <strong>Go</strong>, choose a <strong>Username</strong> and <strong>Password</strong>, and
+   press <strong>Create</strong>. You can unplug the screen and keyboard from the server now.</li>
+</ol>
+<hr />
+<h2><a id="find-your-address"></a>Find your server's address</h2>
+<p>Every device on your home network has an address, called an <strong>IP address</strong>. It's four numbers
+with dots between them, such as <code>192.168.1.50</code>. You reach CleanCut by typing that address into
+your browser, followed by <code>:8585</code>. The <code>8585</code> is the <strong>port</strong>: a door number on the server that
+leads to CleanCut.</p>
+<p>So if your server's address is <code>192.168.1.50</code>, CleanCut is at <code>http://192.168.1.50:8585</code>.
+Always type <code>http://</code>, not <code>https://</code>.</p>
+<p>Ways to find the address, easiest first:</p>
+<ol>
+<li><strong>By name.</strong> Try typing <code>http://casaos.local</code> into your browser first. Servers that came with
+   CasaOS (such as a ZimaBoard) usually answer to that name. If CasaOS opens, you can use the name
+   instead of the numbers: CleanCut is then at <code>http://casaos.local:8585</code>. If nothing opens, use
+   one of the ways below.</li>
+<li><strong>From the CasaOS or ZimaOS installer.</strong> If you installed it yourself, the address is the one
+   it showed when it finished (for CasaOS, the one above <em>Open your browser and visit the above
+   address.</em>).</li>
+<li><strong>From your router.</strong> Your router is the box from your internet company that makes your
+   Wi-Fi. Its phone app or settings page has a list of connected devices (often called
+   <em>Devices</em>, <em>Clients</em> or <em>Attached devices</em>). Find your server in that list and note its IP
+   address.</li>
+<li><strong>Already have CasaOS or ZimaOS open?</strong> Look at the address bar at the top of your browser. The
+   part after <code>http://</code>, up to the next <code>/</code> or <code>:</code>, is your server's address: numbers such as
+   <code>192.168.1.50</code>, or a name such as <code>casaos.local</code>. Either works. Put <code>:8585</code> after it for
+   CleanCut.</li>
+</ol>
+<p><strong>Tip:</strong> in your router's settings, look for <strong>address reservation</strong> (sometimes called <em>DHCP
+reservation</em> or <em>static IP</em>) and reserve your server's address. That way it never changes, and
+your bookmarks keep working after a power cut.</p>
+<hr />
+<h2><a id="casaos"></a>Install on CasaOS or ZimaOS (recommended for beginners)</h2>
+<p>There are two ways. <strong>Option A</strong> is the easiest: you add the CleanCut store to your App Store
+once, then install CleanCut like any other app, and updates appear there too. <strong>Option B</strong> pastes
+the app file by hand, and works on every version.</p>
+<h3><a id="store"></a>Option A: add the CleanCut store, then install</h3>
+<p><strong>On CasaOS:</strong></p>
+<ol>
+<li>On your laptop or phone, open CasaOS in your browser and sign in.</li>
+<li>Open the <strong>App Store</strong>. Its icon is on the CasaOS home screen.</li>
+<li>At the top right of the App Store, click <strong>More apps</strong> (the button with a <strong>+</strong>). If you've
+   added another store before, that button shows a number of apps instead, such as <em>150 apps</em>:
+   click it, then choose <strong>More apps</strong>.</li>
+<li>
+<p>A box appears. Paste this address into it, exactly, and click <strong>Add</strong>:</p>
+<div class="highlight"><div class="codebox"><button type="button" class="copy" hidden>Copy</button><pre tabindex="0"><span></span><code>https://github.com/LumbleHamb/cleancut-store/archive/refs/heads/main.zip
+</code></pre></div></div>
+</li>
+<li>
+<p>Wait a few seconds while CasaOS loads the store. Then type <code>CleanCut</code> into <strong>Search an app...</strong>
+   and click <strong>CleanCut</strong>.</p>
+</li>
+<li>Click <strong>Install</strong>. Before you confirm, check the folders under <strong>Volumes</strong> (see
+   <a href="#check-folders">Check the folders</a> below).</li>
+</ol>
+<p><strong>On ZimaOS:</strong></p>
+<ol>
+<li>Open ZimaOS in your browser, sign in, and open the <strong>App Store</strong>.</li>
+<li>
+<p>Choose <strong>Add source</strong>. Paste this address, exactly, and confirm:</p>
+<div class="highlight"><div class="codebox"><button type="button" class="copy" hidden>Copy</button><pre tabindex="0"><span></span><code>https://cdn.jsdelivr.net/gh/LumbleHamb/cleancut-store@gh-pages/store.json
+</code></pre></div></div>
+</li>
+<li>
+<p>If CleanCut doesn't show up straight away, refresh the page. Then search for <code>CleanCut</code>, click
+   it and click <strong>Install</strong>. Before you confirm, check the folders (below).</p>
+</li>
+</ol>
+<p>ZimaOS needs the <code>store.json</code> address; CasaOS needs the <code>.zip</code> address. If one is refused, check
+you used the right one for your system, and that nothing extra was pasted after it.</p>
+<p>When the install is done, a <strong>CleanCut</strong> icon appears on the home screen. Carry on with
+<a href="#after-installing">After installing</a>.</p>
+<h3><a id="paste-file"></a>Option B: paste the app file (Custom Install)</h3>
+<ol>
+<li>Open CasaOS (or ZimaOS) in your browser, sign in, and open the <strong>App Store</strong>.</li>
+<li>Click <strong>Custom Install</strong> in the top right corner. An empty app form opens. (Don't see it? On
+   the CasaOS home screen, click the <strong>+</strong> next to <strong>Apps</strong> and choose
+   <strong>Install a customized app</strong>.)</li>
+<li>Click the <strong>Import</strong> icon in the top right corner of that form. A window opens with two tabs,
+   <strong>Docker Compose</strong> and <strong>Docker CLI</strong>. Stay on <strong>Docker Compose</strong>.</li>
+<li>Give it the CleanCut app file. Either way works:<ul>
+<li><strong>Copy and paste:</strong> open <a href="https://shop.harrelsons.org/cleancut/install/casaos-app.yaml">casaos-app.yaml</a>
+  in a new browser tab. Select everything (Ctrl+A on Windows, Cmd+A on Mac), copy it (Ctrl+C
+  or Cmd+C), go back to CasaOS and paste it into the big text box (Ctrl+V or Cmd+V).</li>
+<li><strong>Upload the file:</strong> if your browser saves the file instead of showing it, click
+  <em>Drop your Docker Compose here or click to upload</em> and pick the file from your
+  Downloads folder.</li>
+</ul>
+</li>
+<li>Click <strong>Submit</strong>. The app form is filled in for you.</li>
+<li>Check the folders (below), then click <strong>Install</strong>.</li>
+</ol>
+<h3><a id="check-folders"></a>Check the folders</h3>
+<p>Scroll down to <strong>Volumes</strong>. Each row links a folder on your server (the <strong>Host</strong> box) to a folder
+inside CleanCut (the <strong>Container</strong> box).</p>
+<ul>
+<li>The row whose Container box says <code>/config</code> is CleanCut's settings. Leave it as it is.</li>
+<li>The row whose Container box says <code>/media</code> (if there is one) is your server's media folder,
+  <code>/DATA/Media</code>. That's where CleanCut looks for the movies and shows you already have. Leave it as
+  it is; <a href="#your-library">the next part</a> explains how to add folders from other drives.</li>
+<li>The row whose Container box says <code>/data</code> is CleanCut's own working folder: new titles it
+  finds go there, and its backups can too. It starts as <code>/DATA/Media/data</code>, which is on the drive
+  CasaOS itself runs on. If your server has one large drive, leave it. If your movies should live on
+  a separate big drive, change the <strong>Host</strong> box to a folder on that drive. To find the right folder:<ol>
+<li>Open CasaOS in a second browser tab and click the <strong>Files</strong> app.</li>
+<li>Your drives are listed on the left, under <strong>Location</strong>. Click your big drive.</li>
+<li>Click <strong>Upload or create</strong>, choose <strong>New folder</strong>, and name it <code>data</code>.</li>
+<li>Right-click the new <code>data</code> folder and choose <strong>Copy path</strong>.</li>
+<li>Go back to the first tab, select everything in the <strong>Host</strong> box, and paste (Ctrl+V on
+   Windows, Cmd+V on Mac).</li>
+</ol>
+</li>
+<li>Leave everything else in the form as it is.</li>
+</ul>
+<h3><a id="after-installing"></a>After installing</h3>
+<ol>
+<li>CleanCut is about 3 GB, so the install can take a while on a slower connection. When it's
+   done, click the <strong>CleanCut</strong> icon on the home screen. The dashboard opens in a new browser tab
+   at <code>http://&lt;your-server&gt;:8585</code>. Bookmark it. If the page doesn't load, wait two minutes and try
+   again: everything starts up in the background the first time.</li>
+<li><a id="install-plex"></a><strong>Install Plex too</strong> (skip this if you already have Plex). Open the
+   <strong>App Store</strong>, search for <strong>Plex</strong>, and click <strong>Install</strong>. Then click the Plex icon, sign in
+   with your free Plex account, and follow Plex's own short setup.</li>
+<li>Carry on with <a href="#setup-guide">the setup guide</a> below.</li>
+</ol>
+<p>CleanCut's settings live in <code>/DATA/AppData/clean-media/config</code>. To change a folder or any other
+setting later, hover over the CleanCut icon on the home screen, click the three dots, and choose
+<strong>Settings</strong>.</p>
+<p>Already installed CleanCut the older way, with Custom Install? You don't need to change anything:
+keep using it, and your settings stay where they are.</p>
+<hr />
+<h2><a id="umbrel"></a>Install on Umbrel</h2>
+<p>Umbrel is a home screen and app store for a home server, like CasaOS. You add the CleanCut store
+once, then install CleanCut like any other app. Sign in to Umbrel with the owner's account: only the
+owner can add stores and install apps.</p>
+<ol>
+<li><strong>Install Plex first</strong> (skip this if you already have it). Open Umbrel in your browser
+   (<code>http://umbrel.local</code>), click <strong>App Store</strong>, search for <strong>Plex</strong> and click <strong>Install</strong>. Open it
+   once and sign in with your free Plex account.</li>
+<li>In the <strong>App Store</strong>, click the <strong>⋯</strong> button at the top right and choose <strong>Community App Stores</strong>.</li>
+<li>
+<p>Paste this address, exactly, and click <strong>Add</strong>:</p>
+<div class="highlight"><div class="codebox"><button type="button" class="copy" hidden>Copy</button><pre tabindex="0"><span></span><code>https://github.com/LumbleHamb/cleancut-store
+</code></pre></div></div>
+</li>
+<li>
+<p>Click <strong>Open</strong> next to the <strong>CleanCut</strong> store, choose <strong>CleanCut Suite</strong> and click <strong>Install</strong>.</p>
+</li>
+<li>If Umbrel asks which folder to use for <strong>Movies and shows</strong>, choose the folder your Plex movies and
+   shows are in. For most people that's <strong>Downloads</strong>, which is already filled in: it's the folder the
+   Plex app uses too. Then finish the install. CleanCut is about 3 GB, so it can take a while.</li>
+<li>Click the <strong>CleanCut</strong> icon on your Umbrel home screen, and carry on with
+   <a href="#setup-guide">the setup guide</a>.</li>
+</ol>
+<p><strong>Good to know on Umbrel</strong></p>
+<ul>
+<li><strong>Movies on a USB drive or in another folder?</strong> Right-click the CleanCut icon, choose <strong>Settings</strong>,
+  and under <strong>Access to your folders</strong> click <strong>Movies and shows</strong>. Choose the folder your Plex uses, then
+  press <strong>Apply and restart</strong>. Umbrel doesn't move your files when you change this.</li>
+<li><strong>Where new titles go:</strong> when you connect Plex, CleanCut finds the folders your Plex libraries use and
+  asks whether to save new titles straight into them. Say yes and they show up in Plex with nothing else
+  to do. Otherwise they go into <strong>movies</strong> and <strong>tv</strong> inside your Downloads folder; add those two folders to
+  your Plex libraries once (<a href="#plex">how to</a>).</li>
+<li><strong>CleanCut's own files</strong> are in <strong>data</strong> inside your Downloads folder: downloads that are still on their
+  way. There's no need to open it or add it to Plex.</li>
+<li><strong>Umbrel asks for its own password first?</strong> To open CleanCut's kids' page on a tablet, or connect a
+  phone app or a helper computer, right-click the CleanCut icon, choose <strong>Settings</strong>, and switch off
+  <strong>Require Umbrel login</strong>. CleanCut still asks for your parent password.</li>
+</ul>
+<hr />
+<h2><a id="your-library"></a>Clean the movies and shows you already have</h2>
+<p>Most families start here. CleanCut can clean the movies and shows already on your Plex, so you
+don't need to download anything.</p>
+<p><strong>Where CleanCut looks.</strong> Inside CleanCut, your existing movie and TV folders appear under
+<code>/media</code>. Installed from the CleanCut store on CasaOS or ZimaOS, <code>/media</code> is your server's
+<code>/DATA/Media</code> folder, so a folder such as <code>/DATA/Media/Movies</code> shows up in CleanCut as
+<code>/media/Movies</code>. On Umbrel, <code>/media</code> is your <strong>Downloads</strong> folder (or the folder you chose when
+installing). You pick the ones to clean in the setup guide, or later in <strong>Settings</strong>.</p>
+<p><strong>Your movies are on another drive?</strong> Give CleanCut that folder too, once (on Umbrel, see
+<a href="#umbrel">Good to know on Umbrel</a> instead):</p>
+<ol>
+<li>Open the <strong>Files</strong> app in CasaOS or ZimaOS, find the folder your Plex movies are in, right-click
+   it and choose <strong>Copy path</strong>.</li>
+<li>Hover over the CleanCut icon on the home screen, click the three dots, and choose <strong>Settings</strong>.</li>
+<li>Under <strong>Volumes</strong>, click <strong>+</strong> (add). In the new row, paste the path into the <strong>Host</strong> box. In
+   the <strong>Container</strong> box, type <code>/media/</code> followed by a short name, for example
+   <code>/media/movies-2</code>.</li>
+<li>Click <strong>Save</strong>. CleanCut restarts by itself, and the folder appears in its list.</li>
+</ol>
+<p>Do the same for a TV folder if it's somewhere else too.</p>
+<p><strong>Before CleanCut cleans them, please read this.</strong> CleanCut rewrites these files in place to add
+the clean audio track. The original audio stays inside each file as a backup track, so you can
+always switch back. Even so, as with anything that changes your files, <strong>back up anything
+irreplaceable first</strong> (home videos, for example), or copy a few titles to a test folder and try
+those first.</p>
+<p><strong>Shrinking stays off.</strong> CleanCut can shrink very large videos to save space. For folders you
+already had, that's switched off. If you want it, it's a separate switch in <strong>Settings</strong>.</p>
+<hr />
+<h2><a id="setup-guide"></a>Your first 10 minutes: the setup guide</h2>
+<p>The first time you open CleanCut, a setup guide walks you through everything. A bar at the top
+shows where you are. You can go <strong>Back</strong> at any time, and everything you choose can be changed
+later.</p>
+<p>Not ready for a step? Several steps have a small <strong>Skip for now</strong> button under <strong>Next</strong>. CleanCut
+explains what won't work yet and asks once more (<strong>Yes, skip for now</strong>). Afterwards, <em>Home</em> lists
+anything you skipped under <strong>Finish setup</strong>, with a button to the right place, until it's done.</p>
+<h3>First: create your parent password</h3>
+<p>You'll see <strong>Create your parent password</strong>. This dashboard decides what your kids can hear and
+see, so it's always protected. Type a password of at least 8 characters into <strong>Password</strong> and
+<strong>Type it again</strong>, then press <strong>Create password</strong>. Pick something your kids won't guess, and keep
+it somewhere safe.</p>
+<h3>What would you like CleanCut to do?</h3>
+<p>This is the first choice, and it decides which steps come next:</p>
+<ul>
+<li><strong>Clean the movies and shows already on my Plex.</strong> The simplest setup. CleanCut skips the VPN
+  and search-site steps. Pick this if you're not sure: you can switch on finding new titles later in
+  <strong>Settings</strong>.</li>
+<li><strong>Also find and download new ones.</strong> Adds the optional VPN step and the search-sites step.</li>
+</ul>
+<h3>Media drive (only if CleanCut downloads)</h3>
+<p><strong>What you'll see:</strong> <em>Is this your media drive?</em>, with the folder CleanCut keeps its own files in
+(its <code>/data</code> folder) and how much free space it has.</p>
+<p><strong>What to do:</strong> if the free space looks like your big drive, tick the box to confirm and press
+<strong>Next</strong>. If CleanCut warns that the folder is on the same drive as your system, it's usually the
+wrong place. Open <strong>It's not the right drive. How do I change it?</strong> for the fix (on CasaOS and
+ZimaOS, it's the <code>/data</code> row under <strong>Volumes</strong> in the app's <strong>Settings</strong>, as described above). On Umbrel there's nothing to choose here: just check there's enough room.</p>
+<p>Moving from another server, or reinstalling? Open <strong>Moving from another server? Restore a backup</strong>.
+Backups CleanCut kept on your media drive are listed there; press <strong>Restore</strong> next to one. Otherwise,
+upload a CleanCut backup file you downloaded.</p>
+<h3>Your movies and shows</h3>
+<p><strong>What you'll see:</strong> the folders CleanCut can see under <code>/media</code> (see
+<a href="#your-library">Clean the movies and shows you already have</a>).</p>
+<p><strong>What to do:</strong> if CleanCut only cleans what you have, tick the folders your Plex uses for movies and
+TV shows, and read the note about backing up. If it also downloads, this step is optional: everything
+it downloads is cleaned anyway, so press <strong>Skip - only clean what CleanCut downloads</strong> unless you want
+every title in a folder cleaned. Don't see your folder? Add it as a volume first (the steps are in
+<a href="#your-library">that section</a>), then come back. You can also add folders later in <strong>Settings</strong>.</p>
+<h3>Private connection (optional, only if CleanCut downloads)</h3>
+<p><strong>What you'll see:</strong> <em>Connect your VPN</em>. This step only appears if you chose <strong>Also find and
+download new ones</strong>. A VPN is recommended for downloading because it keeps your family's home
+internet address private. You can skip it.</p>
+<p><strong>What to do:</strong></p>
+<ol>
+<li>Under <strong>Your VPN company</strong>, tap your company. Not there? Tap <strong>Other</strong> to see the rest.</li>
+<li>Choose the <strong>Connection type</strong>: <strong>WireGuard (faster)</strong> or <strong>OpenVPN</strong>. CleanCut picks the
+   usual one for your company.</li>
+<li>
+<p>Fill in the boxes with details from your VPN company's website. For several companies, CleanCut
+   shows <strong>Where to find these</strong> right under the list. In short:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>VPN company</th>
+<th>Where to find the details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AirVPN</td>
+<td>airvpn.org → <strong>Client Area → Config Generator</strong> → choose <em>WireGuard</em>, then copy the Private key, Preshared key and Address. Optionally reserve a port under <strong>Client Area → Ports</strong> and type it into <strong>Forwarded port</strong>.</td>
+</tr>
+<tr>
+<td>Proton VPN</td>
+<td>account.protonvpn.com → <strong>Downloads → WireGuard configuration</strong>, then copy the PrivateKey and Address from the configuration it gives you.</td>
+</tr>
+<tr>
+<td>Private Internet Access</td>
+<td>Your PIA username (it starts with p) and password.</td>
+</tr>
+<tr>
+<td>Mullvad</td>
+<td>mullvad.net → <strong>Account → WireGuard configuration</strong>, then copy the PrivateKey and Address.</td>
+</tr>
+<tr>
+<td>Others</td>
+<td>Sign in on the company's website and look for <em>WireGuard configuration</em> or <em>manual setup</em>. For OpenVPN, many companies give you a separate <em>service</em> username and password, which is often not the one you log in to their website with.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A WireGuard configuration is a small text file. You can open it in Notepad (Windows) or
+TextEdit (Mac). The value after <code>PrivateKey =</code> goes in <strong>Private key</strong>, and the value after
+<code>Address =</code> goes in <strong>Address</strong> (it looks like <code>10.x.x.x/32</code>). If the Address line has two
+values separated by a comma, copy only the first one, the one that starts with <code>10.</code>. For
+AirVPN, the value after <code>PresharedKey =</code> goes in <strong>Preshared key</strong>. Copy them exactly,
+including any <code>=</code> at the end.</p>
+</li>
+<li>
+<p><strong>Server country (optional):</strong> leave it empty to use the closest country, which is usually
+   the fastest.</p>
+</li>
+<li>Press <strong>Save and connect</strong>. Within about a minute you'll see a green message,
+   <strong>Private connection is on</strong>, and the button at the bottom changes to <strong>Next</strong>.</li>
+</ol>
+<p>If it takes longer than two minutes, CleanCut shows the reason and how to fix it. The
+<a href="https://shop.harrelsons.org/cleancut/help/">troubleshooting guide</a> has more under
+<em>The VPN won't connect</em>.</p>
+<p>Don't have your VPN details yet? Press <strong>Skip for now</strong>, then <strong>Yes, skip for now</strong>. Cleaning the
+movies you already have works without it. Fill in your VPN details later in
+<em>Settings → Connection</em> whenever you're ready.</p>
+<h3>Getting ready (only if CleanCut downloads)</h3>
+<p><strong>What you'll see:</strong> <em>Getting everything ready</em>, with a checklist of the built-in apps starting up
+and being connected to each other. This is the part that normally takes people hours. Here it
+takes a minute or two.</p>
+<p><strong>What to do:</strong> wait for <strong>Everything is connected and ready.</strong>, then press <strong>Next</strong>.</p>
+<h3>Search sites (only if CleanCut downloads)</h3>
+<p><strong>What you'll see:</strong> <em>Choose where to search</em>. Search sites (also called indexers) are the
+websites CleanCut looks through to find new titles. <strong>CleanCut comes with none switched on.</strong></p>
+<p><strong>What to do:</strong> add the sites you have permission to use, one at a time. The list shows every
+public site the built-in Prowlarr supports, from A to Z, with a search box at the top. Nothing in
+it is picked for you. Each site you add has a <strong>Test</strong> button and an <strong>On</strong> switch. Then press
+<strong>Next</strong>. Not sure yet? Press <strong>Skip - I'll add one later</strong>. You can add sites whenever you like on
+the <strong>Search sites</strong> page.</p>
+<h3>Plex and kids</h3>
+<p><strong>What you'll see:</strong> <em>Connect Plex and choose your kids</em>.</p>
+<p><strong>What to do:</strong></p>
+<ol>
+<li>Make sure <a href="#install-plex">Plex Media Server is running</a> and you have signed in to it once.
+   This is also a good moment to <a href="#plex">check your movie and TV folders are in Plex</a>.</li>
+<li>Signing in takes two numbered steps, each with a big button. Under <strong>Step 1 · Sign in to
+   Plex</strong>, press <strong>Step 1: Sign in with Plex</strong>, then <strong>Step 1: Open the Plex sign-in page</strong>. A Plex
+   page opens in a new tab. Sign in there.</li>
+<li>Go back to the CleanCut tab. CleanCut notices by itself within a few seconds, or press <strong>Step 2:
+   I've signed in</strong>. You'll see <em>Connected to your Plex server</em> with your server's name.</li>
+<li>Under <strong>Kids can watch</strong>, choose an age limit, for example <em>Up to PG and TV-PG</em>. Titles
+   rated above it stay hidden from kid profiles, even after cleaning, because muting fixes
+   language, not other scenes.</li>
+<li>Under <strong>Your kids' Plex profiles</strong>, switch on <strong>Kid</strong> next to each child. CleanCut sets that
+   Plex profile to show only titles that are clean and within your age limit, and each profile
+   then says <em>Sees only clean titles</em>. No Plex profile for your child yet? In Plex, open
+   <strong>Settings → Plex Home</strong> and add a user for each child (Plex calls it a <em>managed user</em>: a
+   profile for someone without their own Plex account), then press <strong>Check again</strong>.</li>
+<li>Plex allows these limits only when your Plex account has <strong>Plex Pass</strong> (Plex's paid plan).</li>
+<li>Put a PIN on your own Plex profile (CleanCut reminds you), or a child can switch to it.</li>
+<li>A profile using one of Plex's ready-made limits (<em>Young kid</em>, <em>Older kid</em>) can't use labels:
+     in Plex, set its <strong>Restriction Profile</strong> to <strong>None</strong>, then switch on <strong>Kid</strong>.</li>
+<li>Prefer to do it in Plex yourself? <strong>Prefer to do it in Plex yourself?</strong> below the list shows
+     the steps (<em>Allow labels: Kid Safe</em> under both Movies and TV Shows).</li>
+<li>If CleanCut also downloads and it can save into the folders your Plex libraries use, it asks <strong>Put
+   new movies and shows straight into your Plex folders?</strong> Press <strong>Yes, use these folders</strong> and new
+   titles show up in Plex by themselves. Only what CleanCut downloads is cleaned there; the rest of
+   those folders is left as it is.</li>
+<li>Press <strong>Next</strong>.</li>
+</ol>
+<p>Not ready yet? Press <strong>Skip for now</strong> under <strong>Next</strong>, then <strong>Yes, skip for now</strong>. CleanCut still
+cleans without Plex, but it can't keep titles that aren't clean yet away from your kids' Plex
+profiles until Plex is connected. Connect it later on the <strong>Kids &amp; Plex</strong> page.</p>
+<h3>Words</h3>
+<p><strong>What you'll see:</strong> <em>What should be muted?</em>, with four filter levels:</p>
+<ul>
+<li><strong>Lite:</strong> strong profanity and slurs.</li>
+<li><strong>Moderate (recommended):</strong> everything in Lite, plus damn, hell and goddamn, sexual content and drug
+  references.</li>
+<li><strong>Strict:</strong> everything in Moderate, plus mild language (crap, ass) and religious expressions (oh my God).</li>
+<li><strong>Custom:</strong> choose individual categories.</li>
+</ul>
+<p><strong>What to do:</strong> pick one (Moderate suits most families) and press <strong>Next</strong>. You can look at the
+exact words with <strong>View the words in this filter</strong>, and change everything later on the
+<strong>Word list</strong> page. Thinking of a word that isn't there? Open <strong>Want to mute a word you don't see
+here? Add your own words</strong>, type it and press <strong>Add</strong> (before you press <strong>Next</strong>).</p>
+<h3>Done</h3>
+<p><strong>What you'll see:</strong> <em>You're all set</em> (or <em>Setup is done for now</em>, if you skipped a step).</p>
+<p><strong>What to do:</strong> if you chose <strong>Also find and download new ones</strong> and your VPN is set up (or you
+chose to go without one), press <strong>Try it now with Charade (1963)</strong> to see the whole thing work.
+It's a free, public-domain classic, fetched from the Internet Archive (a free online library of
+public-domain films). It's cleaned in a few minutes once it has arrived (longer on smaller
+computers like a Raspberry Pi), and appears in Plex. It doesn't count toward your free trial.
+If you chose <strong>Clean the movies and shows already on my Plex</strong>, you won't see this button: CleanCut
+starts cleaning the movies and shows in the folders you picked, one at a time, and you can follow
+along on <em>Home</em> and in your <em>Library</em>. Then press <strong>Go to my dashboard</strong>. If you skipped a step,
+it's listed here under <strong>Still to finish</strong>.</p>
+<h3>After setup</h3>
+<ul>
+<li>Skipped something? <em>Home</em> shows <strong>Finish setup</strong> with what's left, why it matters and a button
+  to the right place. It disappears once everything is done.</li>
+<li>Watch in the Plex app on your TV, phone or tablet. Each title's page in CleanCut shows what was
+  muted.</li>
+<li>If CleanCut downloads: add titles on <strong>Find something to watch</strong> and follow them on
+  <strong>Downloads</strong>. Kids can ask for titles on their own page; you approve them under <strong>Requests</strong>.</li>
+<li><strong>Sharing:</strong> while something downloads, the downloader also shares pieces of it with other
+  people (that's how this kind of download works). CleanCut stops that as soon as each download
+  finishes. If you'd rather it kept sharing for a while, switch on <strong>Keep sharing after a
+  download finishes</strong> in <em>Settings → Downloads</em>. It's off unless you switch it on.</li>
+<li><strong>Free trial:</strong> 3 movies and 10 TV episodes are cleaned with every feature. They're counted
+  separately, so cleaning a movie never uses up an episode. To keep going, buy a one-time license key at
+  <a href="https://shop.harrelsons.org/cleancut/">shop.harrelsons.org/cleancut</a>. Then go to
+  <strong>Settings → Account</strong>, paste the key into <strong>License key</strong> and press <strong>Activate</strong>.</li>
+<li><strong>Backups</strong> are made by themselves every week. <em>Settings → System → Backups</em> lists them, and
+  lets you make one now, download one, or keep them on your media drive instead.</li>
+<li>If anything looks wrong, open <strong>Help</strong> and press <strong>Run check-up</strong>. It tests everything in one
+  go and links each problem to its fix.</li>
+</ul>
+<hr />
+<h2><a id="plex"></a>Add your movies and shows to Plex</h2>
+<p><strong>Cleaning the movies you already have?</strong> Your Plex libraries already point at those folders, so
+there's nothing to change. CleanCut tells Plex when a title has been cleaned.</p>
+<p><strong>New titles CleanCut finds:</strong> did you press <strong>Yes, use these folders</strong> when CleanCut asked? Then you're
+done: they go into the folders your Plex already shows. You can also press <strong>Use the folders my Plex
+uses</strong> later, under <em>Settings → Downloads → Where new titles go</em>.</p>
+<p>Otherwise they go into two folders, which CleanCut creates within a minute of you confirming the
+drive in the setup guide:</p>
+<ul>
+<li><strong>Movies</strong> → <code>&lt;your /data folder&gt;/media/movies</code> (on Umbrel: <strong>movies</strong> in your Downloads folder)</li>
+<li><strong>TV Shows</strong> → <code>&lt;your /data folder&gt;/media/tv</code> (on Umbrel: <strong>tv</strong> in your Downloads folder)</li>
+</ul>
+<p><em>Settings → Downloads → Where new titles go</em> always shows which folders are used. Tell Plex about them
+once:</p>
+<ol>
+<li>Open Plex (on CasaOS, ZimaOS and Umbrel, click the Plex icon; anywhere else, go to
+   <code>http://&lt;your-server&gt;:32400/web</code>).</li>
+<li>Click <strong>Settings</strong> (the wrench icon at the top right). Under <strong>Manage</strong>, choose <strong>Libraries</strong>,
+   then <strong>Add Library</strong>.</li>
+<li>Choose <strong>Movies</strong> and press <strong>Next</strong>.</li>
+<li>Press <strong>Browse for Media Folder</strong>, go to the movies folder, select it, and press <strong>Add</strong>. Then
+   press <strong>Add Library</strong>.</li>
+<li>Do the same again, choosing <strong>TV Shows</strong> and the <code>tv</code> folder.</li>
+</ol>
+<p><strong>On CasaOS with Plex from the CasaOS App Store,</strong> and CleanCut's <code>/data</code> folder left at
+<code>/DATA/Media/data</code>, the folders appear in Plex as <code>/Media/data/media/movies</code> and
+<code>/Media/data/media/tv</code>. If you moved CleanCut's <code>/data</code> folder to another drive, Plex also needs
+to be given that drive: hover over the Plex icon in CasaOS, click the three dots, choose
+<strong>Settings</strong>, and add the drive under <strong>Volumes</strong>.</p>
+<p>Already have Plex? Use your existing Plex. Then sign in to Plex in the setup guide, or later on
+CleanCut's <strong>Kids &amp; Plex</strong> page.</p>
+<hr />
+<h2><a id="phone"></a>Use it from your phone or away from home</h2>
+<p><strong>At home:</strong> on your phone or tablet, connect to your home Wi-Fi, open the browser and go to
+<code>http://&lt;your-server&gt;:8585</code>. Sign in with your parent password. Your browser's menu can add it to
+your home screen so it opens like an app.</p>
+<p><strong>The kids' page:</strong> the <strong>Kids &amp; Plex</strong> page shows a link that ends in <code>/?kids</code>. Open it on your
+child's tablet. They can search and ask for titles there, and nothing else.</p>
+<p><strong>Away from home:</strong> CleanCut works with <strong>Tailscale</strong>, a free app that links your phone and your
+server through a private, encrypted connection, so you can reach CleanCut from anywhere without
+changing anything on your router. In CleanCut it's under <strong>Settings → Connection → Remote
+access</strong>. (Watching your movies away from home happens in the Plex app, which needs Plex Pass or
+Plex's Remote Watch Pass for that.)</p>
+<p><strong>Phone apps:</strong> apps such as <strong>Helmarr</strong> (iPhone) and <strong>nzb360</strong> (Android), and request services
+such as <strong>Seerr</strong>, are made for Sonarr and Radarr. CleanCut can let them in, and everything they
+add is still cleaned before it reaches your kids. Go to <strong>Settings → Connection → Phone apps and
+request services</strong> and turn on <strong>Allow phone apps and request services</strong>. CleanCut then lists the
+<strong>Host</strong>, <strong>Port</strong>, path and API key each app asks for.</p>
+<p>The step-by-step guide for both, from installing Tailscale to adding CleanCut in Helmarr, is at
+<a href="https://shop.harrelsons.org/cleancut/remote/">shop.harrelsons.org/cleancut/remote</a>.</p>
+<hr />
+<h2>Other systems</h2>
+<p>The steps below are for Unraid, Synology, TrueNAS, QNAP, Portainer, plain Linux, Mac and (in early access)
+Windows. After installing, open <code>http://&lt;your-server&gt;:8585</code> and follow
+<a href="#setup-guide">the setup guide</a> above. It's the same everywhere.</p>
+<p><strong>Movies you already have:</strong> on these systems, give CleanCut your existing movie and TV folders
+by adding them under <code>/media</code> inside CleanCut, for example your movies share as <code>/media/movies</code>.
+In a compose file that's one more line under <code>volumes:</code>, such as
+<code>- /volume1/video/movies:/media/movies</code>. Then pick them in the setup guide. See
+<a href="#your-library">Clean the movies and shows you already have</a> for what CleanCut does to them.</p>
+<h3><a id="unraid"></a>Unraid</h3>
+<ol>
+<li>Copy <a href="https://shop.harrelsons.org/cleancut/install/unraid-clean-media.xml"><code>platforms/unraid-clean-media.xml</code></a> to
+   <code>/boot/config/plugins/dockerMan/templates-user/my-clean-media.xml</code> on your flash drive (the USB
+   stick Unraid starts from). To reach the flash drive from your computer: it usually appears on
+   your network as a shared folder named <strong>flash</strong>. Open it from File Explorer (Windows) or Finder
+   (Mac), go into <code>config/plugins/dockerMan/templates-user</code>, and save the file there as
+   <code>my-clean-media.xml</code>. Can't see <strong>flash</strong>? On Unraid's <strong>Main</strong> tab, click <strong>Flash</strong> and set its
+   SMB <strong>Export</strong> to <strong>Yes</strong>.</li>
+<li><strong>Docker tab → Add Container → Template:</strong> pick <em>clean-media</em>.</li>
+<li>Check that <strong>Media</strong> points at your data share (a share is a shared folder on your server;
+   for example <code>/mnt/user/data</code>). To clean movies you already have, click <strong>Add another Path,
+   Port, Variable, Label or Device</strong>, choose <strong>Path</strong>, set <strong>Container Path</strong> to <code>/media/movies</code>
+   and <strong>Host Path</strong> to your movies share. Then press <strong>Apply</strong>.</li>
+</ol>
+<p><code>PUID</code> and <code>PGID</code> are two numbers that tell CleanCut which user account should own your movie
+files. Unraid's defaults <code>PUID 99</code> / <code>PGID 100</code> (nobody/users) are correct for most setups.</p>
+<h3><a id="synology"></a>Synology (DSM 7.2+, Container Manager)</h3>
+<ol>
+<li>Synology needs the network tunnel driver switched on once (CleanCut uses it for its optional
+   VPN). Go to <strong>Control Panel → Task Scheduler → Create → Triggered Task → User-defined script</strong>.
+   Set the user to <code>root</code> and the event to <em>Boot-up</em>, and type this as the script:
+   <div class="highlight"><div class="codebox"><button type="button" class="copy" hidden>Copy</button><pre tabindex="0"><span></span><code>insmod /lib/modules/tun.ko
+</code></pre></div></div>
+   Save it, then select it and press <strong>Run</strong> once.</li>
+<li>Go to <strong>Container Manager → Project → Create</strong>, choose a folder (for example
+   <code>/docker/clean-media</code>), and paste
+   <a href="https://shop.harrelsons.org/cleancut/install/docker-compose.yml"><code>docker-compose.yml</code></a>.</li>
+<li>Change <code>/mnt/media/data</code> to your media share (a shared folder on your NAS), for example
+   <code>/volume1/data</code>.</li>
+<li>Set <code>PUID</code> and <code>PGID</code> to your user. These two numbers tell CleanCut which user account should
+   own your movie files. The usual values are <code>1026</code> / <code>100</code>. To check yours, turn on SSH (a way
+   to type commands on the NAS from your computer) in <strong>Control Panel → Terminal &amp; SNMP →
+   Terminal → Enable SSH service</strong>. Then, on your computer, open PowerShell (Windows) or Terminal
+   (Mac), type <code>ssh yourname@&lt;nas address&gt;</code>, enter your password, and type <code>id yourname</code>. Use the
+   numbers after <code>uid=</code> and <code>gid=</code>. You can turn SSH off again afterwards.</li>
+<li>Press <strong>Next → Done</strong>. Open <code>http://&lt;nas&gt;:8585</code>.</li>
+</ol>
+<h3><a id="truenas"></a>TrueNAS SCALE (24.10+)</h3>
+<ol>
+<li>Go to <strong>Apps → Discover Apps</strong>, open the three-dot menu, and choose <strong>Install via YAML</strong>.</li>
+<li>Name it <code>clean-media</code> and paste
+   <a href="https://shop.harrelsons.org/cleancut/install/docker-compose.yml"><code>docker-compose.yml</code></a>.</li>
+<li>Change <code>./config</code> to a dataset path (a dataset is TrueNAS's name for a storage folder; for
+   example <code>/mnt/tank/apps/clean-media</code>) and <code>/mnt/media/data</code> to your media dataset (for example
+   <code>/mnt/tank/data</code>).</li>
+<li>Set <code>PUID</code>/<code>PGID</code> (the numbers that tell CleanCut which user account should own your movie
+   files) to the owner of your media dataset (<code>568</code> = the built-in <em>apps</em> user).</li>
+<li>Press <strong>Save</strong>. Open <code>http://&lt;truenas&gt;:8585</code>.</li>
+</ol>
+<h3><a id="qnap"></a>QNAP (Container Station 3)</h3>
+<ol>
+<li>Go to <strong>Container Station → Applications → Create</strong> and name it <code>clean-media</code>.</li>
+<li>Paste <a href="https://shop.harrelsons.org/cleancut/install/docker-compose.yml"><code>docker-compose.yml</code></a>,
+   then change <code>/mnt/media/data</code> to your share (a share is a shared folder on your NAS; for
+   example <code>/share/Media/data</code>) and <code>./config</code>
+   to <code>/share/Container/clean-media</code>.</li>
+<li>Press <strong>Create</strong>. Open <code>http://&lt;nas&gt;:8585</code>.</li>
+</ol>
+<h3><a id="portainer"></a>Portainer</h3>
+<ol>
+<li>In Portainer, go to <strong>Settings → App Templates</strong>, paste this address into the <strong>URL</strong> field and
+   click <strong>Save settings</strong>:
+   <div class="highlight"><div class="codebox"><button type="button" class="copy" hidden>Copy</button><pre tabindex="0"><span></span><code>https://cdn.jsdelivr.net/gh/LumbleHamb/cleancut-store@main/portainer/templates.json
+</code></pre></div></div>
+   This replaces Portainer's own list of templates with CleanCut's. To keep both, use
+   <strong>Stacks → Add stack → Repository</strong> instead, with the repository URL
+   <code>https://github.com/LumbleHamb/cleancut-store</code> and the compose path <code>portainer/docker-compose.yml</code>,
+   and add a <code>MEDIA_PATH</code> environment variable with the folder your movies and shows are in.</li>
+<li>Go to <strong>Templates → Application</strong> and choose <strong>CleanCut Suite</strong>.</li>
+<li>Set <strong>Movies and shows folder</strong> to the same folder Plex uses, check the other folders and IDs, and
+   click <strong>Deploy the stack</strong>. Open <code>http://&lt;your-server&gt;:8585</code>.</li>
+</ol>
+<h3><a id="linux"></a>Raspberry Pi 5 / any Linux with Docker</h3>
+<p>New to Linux? Installing CasaOS first (see <a href="#get-casaos">Don't have CasaOS or ZimaOS yet?</a>) and
+then following <a href="#casaos">the CasaOS steps</a> is the easiest way, on a Raspberry Pi too. The steps
+below are for typing commands yourself. Type them in the <strong>terminal</strong>, a window where you type
+commands. <code>sudo</code> at the start of a command runs it as the administrator, so it may ask for your
+password.</p>
+<p><strong>First, the media drive.</strong> Movies need a big drive (a USB SSD or hard drive on a Pi). For
+CleanCut to manage it properly it should be formatted <strong>ext4</strong> (the standard Linux drive format)
+and mounted (connected to a folder) at the same place every time the computer starts, <em>before</em>
+Docker starts. A drive formatted for Windows (NTFS) works too. exFAT and FAT32 drives (common on
+USB drives sold for both Windows and Mac) also work, but they can't use space-saving links (hard
+links), so downloads are copied instead, and permissions can't be set on them.</p>
+<ol>
+<li>Plug the drive in and find it: <code>lsblk -f</code> (for example <code>sda1</code>, with its <code>UUID</code>).</li>
+<li>Only if it's empty or you don't need what's on it, format it (this erases the drive):
+   <code>sudo mkfs.ext4 -L media /dev/sda1</code>.</li>
+<li>Mount it at boot:
+   <div class="highlight"><div class="codebox"><button type="button" class="copy" hidden>Copy</button><pre tabindex="0"><span></span><code>sudo mkdir -p /mnt/media
+echo 'LABEL=media /mnt/media ext4 defaults,nofail 0 2' | sudo tee -a /etc/fstab
+sudo mount -a &amp;&amp; sudo mkdir -p /mnt/media/data &amp;&amp; sudo chown -R 1000:1000 /mnt/media/data
+</code></pre></div></div></li>
+<li>Check: <code>df -h /mnt/media</code> shows the big drive's size, not the SD card's.</li>
+</ol>
+<p><strong>Then CleanCut:</strong></p>
+<div class="highlight"><div class="codebox"><button type="button" class="copy" hidden>Copy</button><pre tabindex="0"><span></span><code>curl -fsSL https://get.docker.com | sh
+mkdir -p ~/clean-media &amp;&amp; cd ~/clean-media
+curl -fsSLO https://shop.harrelsons.org/cleancut/install/docker-compose.yml
+nano docker-compose.yml        # change /mnt/media/data to your media drive
+sudo docker compose up -d
+</code></pre></div></div>
+<p><code>nano</code> is a simple text editor that opens inside the terminal. Use the arrow keys to move, change
+the text, press Ctrl+O and then Enter to save, and Ctrl+X to close it.</p>
+<p>Or with plain Docker:</p>
+<div class="highlight"><div class="codebox"><button type="button" class="copy" hidden>Copy</button><pre tabindex="0"><span></span><code>sudo docker run -d --name clean-media --restart unless-stopped \
+  --cap-add NET_ADMIN --device /dev/net/tun --stop-timeout 60 \
+  -p 8585:8585 -e PUID=1000 -e PGID=1000 -e TZ=America/Chicago \
+  -v ~/clean-media/config:/config -v /mnt/media/data:/data \
+  ghcr.io/lumblehamb/clean-media-stack:latest
+</code></pre></div></div>
+<p>Add <code>-v /path/to/your/movies:/media/movies</code> (and the same for TV) to clean the movies you already
+have.</p>
+<h3><a id="windows-mac"></a>Mac, or Windows (Docker Desktop)</h3>
+<p>CleanCut runs on a Mac or a Windows PC in the free Docker Desktop app. <strong>Mac:</strong> Apple silicon (M1
+or newer) with 8 GB of memory (16 GB recommended). <strong>Windows</strong> is in early access while we test it
+on more computers: if you try it, we'd love to hear how it went at
+<a href="mailto:ethen@harrelsons.org">ethen@harrelsons.org</a>. For a server that's on all day, a small
+mini-PC with CasaOS or ZimaOS is still the easiest.</p>
+<ol>
+<li>Install <a href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a>, the free app that
+   runs containers on Windows and Mac.</li>
+<li>Install <strong>Plex Media Server</strong> from <a href="https://www.plex.tv/media-server-downloads/">plex.tv</a> on the
+   same computer, the normal way. CleanCut finds it by itself.</li>
+<li>Make a folder, for example <code>Documents\CleanCut</code>, and save the setup file in it:
+   <a href="https://shop.harrelsons.org/cleancut/install/docker-compose.cleaner.yml"><code>docker-compose.cleaner.yml</code></a>
+   to clean the movies and shows you already have (CleanCut Cleaner, and the simplest choice), or
+   <a href="https://shop.harrelsons.org/cleancut/install/docker-compose.yml"><code>docker-compose.yml</code></a> for
+   CleanCut Suite, which also finds and downloads.</li>
+<li>Open the file in Notepad (Windows) or TextEdit (Mac) and change <code>/mnt/media</code> to the folder with
+   your movies and shows, for example <code>D:/Media</code> (Windows) or <code>/Volumes/Media</code> (Mac). With
+   <code>docker-compose.yml</code>, also change <code>/mnt/media/data</code> (see the note on space-saving links below).</li>
+<li>Open PowerShell (Windows) or Terminal (Mac). Type <code>cd</code> (with a space after it), drag your
+   CleanCut folder into the window, and press Enter. Then type <code>docker compose up -d</code> and press
+   Enter (with the Cleaner file: <code>docker compose -f docker-compose.cleaner.yml up -d</code>).</li>
+<li>Open <code>http://localhost:8585</code> (<code>localhost</code> means "this computer").</li>
+</ol>
+<p>Good to know on Windows and Mac:</p>
+<ul>
+<li>Docker Desktop sets aside about 4 GB of memory for itself. On a Mac with 8 GB, lower it in
+  Docker Desktop → Settings → Resources so the Mac and Plex have room.</li>
+<li>
+<p><strong>Suite and space-saving links:</strong> on Docker Desktop, space-saving links (hard links) only work
+  inside one shared folder. Put your downloads and your library under <strong>one</strong> parent folder and
+  share only that, for example <code>~/CleanCut</code> as <code>/data</code> with the library in <code>~/CleanCut/media</code>.
+  Otherwise CleanCut still works, but new downloads are copied instead of linked.</p>
+</li>
+<li>
+<p>Turn on <strong>Start Docker Desktop when you sign in</strong> (Docker Desktop → Settings → General), and
+  set the computer to never sleep while it's plugged in. Cleaning only happens while it's awake.
+  A MacBook needs to stay plugged in and awake.</p>
+</li>
+<li>Windows needs <em>virtualization</em> switched on; Docker Desktop's installer checks this and
+  explains how if it isn't. If Windows asks whether to allow Docker through the firewall, allow
+  it, so your phone can reach CleanCut.</li>
+<li>Use a media drive formatted <strong>NTFS</strong> (Windows) or <strong>APFS</strong> (Mac), not exFAT. A drive formatted
+  on Windows can only be read on a Mac, not written to.</li>
+<li>CleanCut's <strong>Run check-up</strong> tells you whether your drive can use space-saving links. If it
+  can't, new downloads are copied into your library, so a title briefly uses twice the space.
+  CleanCut frees the extra copy once it's cleaned (<em>Settings → Downloads → Free up space as soon as
+  a title is cleaned</em>).</li>
+<li>On Windows and Mac, shrinking large videos starts switched off, and backups are kept on your
+  media drive, where you can see them.</li>
+<li>Keep the <code>./config</code> folder on the computer's own drive (not a network share).</li>
+</ul>
+<h3><a id="cleaner"></a>CleanCut Cleaner: the setup file without a VPN</h3>
+<p>CleanCut Cleaner only cleans the movies and shows you already have, so it doesn't need the VPN's
+extra permissions (<code>NET_ADMIN</code> and <code>/dev/net/tun</code>) or a download folder. Use
+<a href="https://shop.harrelsons.org/cleancut/install/docker-compose.cleaner.yml"><code>docker-compose.cleaner.yml</code></a>:
+it mounts just your settings (<code>/config</code>) and your movies and shows (<code>/media</code>). It's the same app as
+the full file, and your license key decides what it does. The full file works for Cleaner owners
+too, and the free trial works with either. Upgraded to Suite later? Switch to <code>docker-compose.yml</code>
+(keep the same <code>./config</code> folder, so nothing is lost) to add finding and downloading with a VPN.</p>
+<p>On CasaOS and ZimaOS, Cleaner owners install the normal CleanCut app from the store.</p>
+<hr />
+<h2><a id="experienced"></a>For experienced users</h2>
+<p>CleanCut is <strong>one container</strong>. Whatever your server is, you give it the same few things:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Value</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Image</td>
+<td><code>ghcr.io/lumblehamb/clean-media-stack:latest</code></td>
+<td>the app</td>
+</tr>
+<tr>
+<td>Port</td>
+<td><code>8585</code></td>
+<td>the dashboard, the only page you ever open</td>
+</tr>
+<tr>
+<td>Folder → <code>/config</code></td>
+<td>a small folder for settings</td>
+<td>your password, word list, history</td>
+</tr>
+<tr>
+<td>Folder → <code>/data</code></td>
+<td>a folder on your <strong>big</strong> media drive</td>
+<td>CleanCut's own downloads and working files</td>
+</tr>
+<tr>
+<td>Folders → <code>/media/...</code></td>
+<td>your existing movie and TV folders (optional)</td>
+<td>the library you already have, cleaned in place</td>
+</tr>
+<tr>
+<td>Permission</td>
+<td><code>NET_ADMIN</code> + device <code>/dev/net/tun</code></td>
+<td>the optional VPN and its kill switch</td>
+</tr>
+</tbody>
+</table></div>
+<p>Optional: <code>PUID</code>/<code>PGID</code> (the user that owns your media files, default 1000), <code>TZ</code> (your time
+zone, for example <code>America/Chicago</code>).</p>
+<p>Then open <code>http://&lt;your-server&gt;:8585</code>. The setup guide does the rest.</p>
+<blockquote>
+<p><strong>Minimum hardware:</strong> a Raspberry Pi 5 (4 GB) or any 64-bit Intel/AMD computer from the last
+~8 years, with 4 GB RAM. Listening mode (speech recognition: CleanCut listens to the audio
+itself when a title has no subtitles) is much faster with 4+ cores or an NVIDIA card (see
+<a href="#gpu">Graphics cards</a> below). Keep the <code>/config</code> folder on an SSD if you can: the built-in
+apps' databases live there. The image is about 3 GB to download.</p>
+</blockquote>
+<p>Want to open Sonarr, Radarr, Prowlarr, Bazarr or qBittorrent directly? Turn on <strong>Expert mode</strong>
+under <strong>Settings → System → Advanced</strong>. Changes made there can break the automatic setup.</p>
+<h2><a id="gpu"></a>Graphics cards (optional, faster)</h2>
+<p>CleanCut uses the fastest hardware it's given and falls back to the processor by itself.
+Video is never re-encoded when cleaning, so a graphics card only matters for two background
+jobs: <strong>listening</strong> (titles with no subtitles) and <strong>shrinking</strong> oversized downloads.</p>
+<p>Have a Windows PC with a graphics card? The free <strong>CleanCut Helper</strong> app lets it do both jobs for your server, many times faster. Get it on the <a href="https://shop.harrelsons.org/cleancut/downloads/#helper">Downloads page</a>, or from your server's <strong>Settings → Helper computers</strong>.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Hardware</th>
+<th>What to do</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intel or AMD graphics</td>
+<td>Pass in <code>/dev/dri</code> (CasaOS: add <code>/dev/dri:/dev/dri</code> under <em>Devices</em> in the app's settings; Unraid: type <code>/dev/dri</code> in <em>Intel/AMD graphics</em>; Compose: remove the <code>#</code> before <code>- /dev/dri:/dev/dri</code>)</td>
+<td>shrinking</td>
+</tr>
+<tr>
+<td>NVIDIA card</td>
+<td>Install the NVIDIA Container Toolkit (Unraid: <em>Nvidia Driver</em> plugin), then add <code>--runtime=nvidia</code> (Unraid <em>Extra Parameters</em>) or <code>gpus: all</code> (Compose)</td>
+<td>listening and shrinking</td>
+</tr>
+<tr>
+<td>Raspberry Pi, Mac, no graphics</td>
+<td>Nothing</td>
+<td>the processor, at low priority</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Settings → Listening</em> and <em>Settings → Downloads</em> show what's being used.</p>
+<h2><a id="updating"></a>Updating</h2>
+<p>Updates are free for life. Your settings, word list and library are kept.</p>
+<ul>
+<li><strong>Installed from the CleanCut store (CasaOS or ZimaOS):</strong> new versions arrive through the
+  store. When one is out, your App Store offers an update for CleanCut; click it.</li>
+<li><strong>Umbrel:</strong> open the <strong>App Store</strong> and click <strong>Updates</strong> at the top right. Click <strong>Update</strong> next to
+  CleanCut Suite.</li>
+<li><strong>Custom Install on CasaOS or ZimaOS:</strong> hover over the CleanCut icon, click the three dots, and
+  choose <strong>Check then update</strong>.</li>
+<li><strong>Unraid:</strong> when there's a new version, the <em>Docker</em> tab shows <strong>update ready</strong> next to
+  CleanCut. Click it to apply the update.</li>
+<li><strong>Synology, TrueNAS, QNAP and Portainer:</strong> update CleanCut the way your system updates other containers:
+  pull the newest <code>ghcr.io/lumblehamb/clean-media-stack:latest</code> image, then restart the project or
+  app.</li>
+<li><strong>Docker Compose:</strong> <code>docker compose pull &amp;&amp; docker compose up -d</code>.</li>
+</ul>
+<h2><a id="help"></a>Something not working?</h2>
+<p>See <a href="https://shop.harrelsons.org/cleancut/help/">the troubleshooting guide</a>. The same fixes are in
+the app under <strong>Help</strong>, next to a <strong>Run check-up</strong> button that finds most problems for you.</p></div></div>
+</main>
+<div class="cc-foot"><div class="wrap"><span>CleanCut Suite 1.3.4 &middot; by Harrelson Products and Services</span>
+<span><a href="/cleancut/install/">Install</a> &middot; <a href="/cleancut/downloads/">Downloads</a> &middot; <a href="/cleancut/remote/">From your phone</a> &middot;
+<a href="/cleancut/help/">Help</a> &middot; <a href="/cleancut/lost-key/">Lost your key?</a> &middot;
+<a href="/cleancut/refunds/">Refunds</a> &middot; <a href="/cleancut/license/">License</a> &middot;
+<a href="/legal/terms/">Terms</a> &middot; <a href="/legal/privacy/">Privacy</a></span>
+<span class="plex">CleanCut Suite is not affiliated with or endorsed by Plex Inc.</span></div></div>
+<script src="/cleancut/cleancut.v1.js?v=31f9e755" defer></script>
+</body>
+</html>

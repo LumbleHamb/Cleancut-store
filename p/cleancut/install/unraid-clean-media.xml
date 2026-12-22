@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>clean-media</Name>
+  <Repository>ghcr.io/lumblehamb/clean-media-stack:latest</Repository>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Overview>Mutes profanity and labels clean titles Kid Safe in your Plex library. CleanCut mutes the swearing in the movies and shows on your Plex before your kids press play, and keeps the original audio inside each file as a backup track. Optional: find and download new titles too (a VPN is recommended to keep your home address private).</Overview>
+  <Category>MediaApp:Video MediaServer:Video</Category>
+  <WebUI>http://[IP]:[PORT:8585]/</WebUI>
+  <Icon>https://shop.harrelsons.org/cleancut/icon.svg</Icon>
+  <ExtraParams>--cap-add=NET_ADMIN --device=/dev/net/tun --stop-timeout=60</ExtraParams>
+  <Config Name="Dashboard" Target="8585" Default="8585" Mode="tcp" Type="Port" Display="always" Required="true">8585</Config>
+  <Config Name="Settings" Target="/config" Default="/mnt/user/appdata/clean-media" Mode="rw" Type="Path" Display="always" Required="true">/mnt/user/appdata/clean-media</Config>
+  <Config Name="Your movies and shows" Target="/media" Default="" Mode="rw" Type="Path" Display="always" Required="false" Description="The share with the movies and shows already on your Plex (for example /mnt/user/media). CleanCut adds a clean audio track to each file; back up anything irreplaceable first."></Config>
+  <Config Name="Media" Target="/data" Default="/mnt/user/data" Mode="rw" Type="Path" Display="always" Required="true" Description="New titles CleanCut downloads are stored here (downloads too, on the same share).">/mnt/user/data</Config>
+  <Config Name="Intel/AMD graphics" Target="" Default="" Mode="" Type="Device" Display="always" Required="false" Description="Type /dev/dri if your server has Intel or AMD graphics: oversized videos then shrink many times faster. Leave empty otherwise."></Config>
+  <Config Name="NVIDIA graphics card" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Type="Variable" Display="advanced" Required="false" Description="With the Nvidia Driver plugin installed, also add --runtime=nvidia to Extra Parameters: listening and shrinking then use the card.">all</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Type="Variable" Display="advanced">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Type="Variable" Display="advanced">100</Config>
+  <Config Name="TZ" Target="TZ" Default="America/Chicago" Type="Variable" Display="advanced">America/Chicago</Config>
+</Container>

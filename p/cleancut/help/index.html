@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CleanCut Suite help: troubleshooting</title>
+<meta name="description" content="Fixes for everything a family is likely to run into with CleanCut Suite.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://shop.harrelsons.org/cleancut/help/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CleanCut Suite">
+<meta property="og:title" content="CleanCut Suite help: troubleshooting">
+<meta property="og:description" content="Fixes for everything a family is likely to run into with CleanCut Suite.">
+<meta property="og:url" content="https://shop.harrelsons.org/cleancut/help/">
+<meta property="og:image" content="https://shop.harrelsons.org/cleancut/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CleanCut Suite: an all-in-one media manager and profanity filter for Plex">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/cleancut/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/cleancut/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/cleancut/cleancut.v1.css?v=658e3d3b">
+</head>
+<body>
+<header class="cc-top"><div class="wrap"><a class="brand" href="/cleancut/" aria-label="CleanCut Suite home">
+<picture><source srcset="/cleancut/logo-dark.svg" media="(prefers-color-scheme: dark)">
+<img src="/cleancut/logo-light.svg" alt="CleanCut Suite" width="148" height="28"></picture></a><nav aria-label="CleanCut Suite"><a href="/cleancut/#features">Features</a><a href="/cleancut/install/">Install</a><a class="wide" href="/cleancut/remote/">From your phone</a><a href="/cleancut/help/">Help</a><a class="btn sm" href="/cleancut/#price"><span>Buy &middot; from <span data-cc-price="cleancut-cleaner">$2.99</span></span></a></nav></div></header>
+<main>
+<div class="wrap"><div class="doc"><h1>CleanCut Suite help</h1>
+<p>Every fix here is also in the app: open <strong>Help</strong> and scroll to <strong>Troubleshooting</strong>. The <strong>Run check-up</strong> button on that page tests everything at once and links straight to the right fix.</p>
+<p>Each problem starts with what it means, in plain words. The fixes are in order: try the first one first. Restarting CleanCut never loses anything.</p>
+<h2 id="problems">Pick what's happening</h2>
+<ul><li><a href="#dashboard">I can't open the dashboard</a></li><li><a href="#password">I forgot my parent password, or I'm locked out</a></li><li><a href="#vpn">The VPN won't connect</a></li><li><a href="#slow">Downloads are stuck at 0% or very slow</a></li><li><a href="#search">Search finds nothing, or says search isn't available</a></li><li><a href="#notfound">I added a title but it never downloads</a></li><li><a href="#plex-missing">A title downloaded but isn't in Plex</a></li><li><a href="#wrong-version">The wrong version downloaded (another language, a foreign cut)</a></li><li><a href="#waiting-subs">A title says "Waiting for subtitles"</a></li><li><a href="#library">My own movies and shows aren't being cleaned</a></li><li><a href="#failed">A title says "Needs attention"</a></li><li><a href="#missed-word">A bad word slipped through</a></li><li><a href="#too-much">Too much is muted (dialogue cut off)</a></li><li><a href="#kids-see">Kids see titles that aren't clean (or see nothing at all)</a></li><li><a href="#plex-connect">CleanCut can't connect to Plex</a></li><li><a href="#engine">"The cleaning engine isn't running"</a></li><li><a href="#disk">The media drive is full, or looks disconnected</a></li><li><a href="#hardlinks">"Downloads are being copied into your library"</a></li><li><a href="#gpu">Using a graphics card to listen faster</a></li><li><a href="#helpers">Using a second computer to listen faster (helper computers)</a></li><li><a href="#license">The free trial is used up, or my license key isn't accepted</a></li><li><a href="#backup">Backing up, restoring, or moving to a new server</a></li><li><a href="#slow-server">The server feels slow while cleaning</a></li><li><a href="#audio">No sound, wrong sound or out-of-sync sound on the TV</a></li><li><a href="#subs-on">Subtitles show up by themselves on the TV</a></li><li><a href="#starting">"The built-in apps are still starting" for a long time</a></li><li><a href="#remote">Using CleanCut away from home, and phone apps like Helmarr and nzb360</a></li></ul>
+<h2 id="words">Words you'll see</h2>
+<p>New to home servers? These are the words that come up most. Each one is explained again
+where it appears.</p>
+<ul>
+<li><strong>Server</strong>: the computer at home that runs CleanCut all day.</li>
+<li><strong>Dashboard</strong>: CleanCut's page in your web browser, at <code>http://&lt;your-server&gt;:8585</code>.</li>
+<li><strong>App store</strong>: what you installed CleanCut with (CasaOS, Umbrel, Unraid, Synology Container
+  Manager, TrueNAS or Docker). It starts, stops, restarts and updates CleanCut.</li>
+<li><strong>Container</strong>: the sealed box CleanCut runs in. Everything it needs is inside, kept separate
+  from the rest of your server.</li>
+<li><strong>IP address</strong>: a device's number address on your home network, such as <code>192.168.1.50</code>.</li>
+<li><strong>Port</strong>: the number after the colon in an address (<code>:8585</code>). It tells the server which app you want.</li>
+<li><strong>VPN</strong>: a private, scrambled connection through a VPN company. CleanCut only downloads through it.</li>
+<li><strong>Search site</strong> (also called an <strong>indexer</strong>): a website that lists what can be downloaded.
+  CleanCut searches them for you.</li>
+<li><strong>Sonarr, Radarr, Prowlarr, qBittorrent and Bazarr</strong>: well-known apps built into CleanCut that
+  find TV shows, find movies, search the search sites, download, and fetch subtitles. On their own
+  they take hours to set up and link together. CleanCut does that for you and keeps them out of sight.</li>
+<li><strong>API key</strong>: a long password that lets one app talk to another. Keep it private.</li>
+<li><strong>Tailscale</strong>: a free app that links your phone to your server privately, so CleanCut works
+  away from home.</li>
+<li><strong>Logs</strong>: a running diary of what an app is doing. Useful when you ask for help.</li>
+<li><strong>Terminal</strong>: a window where you type commands. Only a few rare fixes below need one.</li>
+</ul>
+<h2 id="dashboard">I can't open the dashboard</h2>
+<p><strong>What this means:</strong> the dashboard is CleanCut's page in your web browser. When it won't open, the
+address is usually slightly off, CleanCut is still starting, or your phone or computer isn't on the
+same network as the server (the computer that runs CleanCut).</p>
+<ol>
+<li><strong>Check the address.</strong> It's <code>http://&lt;your-server&gt;:8585</code>. Replace <code>&lt;your-server&gt;</code> with your
+   server's IP address (its number address on your home network, such as <code>192.168.1.50</code>) or its
+   name. The <code>:8585</code> part is the <em>port</em>: the number that tells the server you want CleanCut. If your
+   app store gave CleanCut a different port, use that number instead.<ul>
+<li><strong>CasaOS:</strong> click the CleanCut icon on your CasaOS dashboard. Or take the address you use
+  for CasaOS and add <code>:8585</code> to the end, for example <code>http://192.168.1.50:8585</code>.</li>
+<li><strong>Umbrel:</strong> click the CleanCut icon on your Umbrel home screen, or open
+  <code>http://umbrel.local:8585</code>. If Umbrel asks you to sign in first, use your Umbrel password.</li>
+</ul>
+</li>
+<li><strong>Type <code>http://</code>, not <code>https://</code>.</strong> Some browsers add the <em>s</em> by themselves. If the page says it
+   can't connect securely, type the whole address again, starting with <code>http://</code>.</li>
+<li><strong>Wait two minutes</strong> after installing, starting or updating CleanCut. It starts its built-in apps
+   in the background first, and the page appears when they're ready.</li>
+<li><strong>Check your network.</strong> Your phone or computer must be on the <strong>same Wi-Fi</strong> as the server. On a
+   phone, turn mobile data off for a moment to be sure. Away from home, use Tailscale (see <em>Using
+   CleanCut away from home</em> at the end of this guide).</li>
+<li><strong>Restart CleanCut.</strong> It's like switching it off and on again. Nothing is lost: it picks up exactly where it left off.<ul>
+<li><strong>CasaOS:</strong> on the CasaOS dashboard, right-click CleanCut's icon (or click the ⋮ dots on the icon), then click the round-arrow restart button at the bottom of the menu.</li>
+<li><strong>Umbrel:</strong> on the Umbrel home screen, right-click CleanCut's icon → <strong>Restart</strong>.</li>
+<li><strong>Unraid:</strong> <em>Docker</em> tab → click CleanCut's icon → <strong>Restart</strong>.</li>
+<li><strong>Synology:</strong> <em>Container Manager</em> → <em>Container</em> → select clean-media → <strong>Action → Restart</strong>.</li>
+<li><strong>TrueNAS:</strong> <em>Apps</em> → select clean-media → <strong>Restart</strong>.</li>
+<li><strong>Docker:</strong> in a terminal (a window where you type commands), type <code>docker restart clean-media</code>.</li>
+</ul>
+</li>
+<li><strong>Still nothing? Look at CleanCut's logs.</strong> Logs are a running diary of what CleanCut is doing,
+   kept by your app store.<ul>
+<li><strong>CasaOS:</strong> right-click CleanCut's icon (or click its ⋮ dots) → <strong>Settings</strong> → <strong>Terminal and
+  Logs</strong> at the top → <strong>Logs</strong> tab.</li>
+<li><strong>Umbrel:</strong> right-click CleanCut's icon → <strong>Troubleshoot</strong>.</li>
+<li><strong>Unraid:</strong> <em>Docker</em> tab → click CleanCut's icon → <strong>Logs</strong>.</li>
+<li><strong>Synology:</strong> <em>Container Manager</em> → <em>Container</em> → open clean-media → its <strong>Log</strong> tab.</li>
+<li><strong>Docker:</strong> in a terminal, type <code>docker logs --tail 50 clean-media</code>.</li>
+</ul>
+</li>
+<li>Copy the last 20 or so lines and send them with your question. Our email address is on
+   <a href="https://shop.harrelsons.org/cleancut/">shop.harrelsons.org/cleancut</a>, or reply to the email your license key came in.</li>
+</ol>
+<h2 id="password">I forgot my parent password, or I'm locked out</h2>
+<p><strong>What this means:</strong> the parent password keeps kids out of the dashboard. After 5 wrong tries,
+CleanCut makes everyone wait before trying again, and the wait grows with each wrong try (up to 15
+minutes). If you've forgotten the password, a small empty file clears it. Nothing else is lost.</p>
+<ul>
+<li><strong>Locked out after wrong tries:</strong> wait the time shown on the sign-in page, then try again.</li>
+<li><strong>Forgot it:</strong> make a new, empty file named <code>RESET_PASSWORD</code> (capital letters, nothing after it:
+  no <code>.txt</code>) in CleanCut's settings folder. Then reload the CleanCut page and choose a new password.
+  Your settings, word list and library are kept. Every other browser and phone is signed out and
+  needs the new password.<ul>
+<li><strong>CasaOS:</strong> open the <strong>Files</strong> app → <strong>AppData</strong> → <strong>clean-media</strong> → <strong>config</strong> →
+  <strong>cleanmedia</strong>. Click <strong>Upload or create</strong> → <strong>New file</strong>, name it <code>RESET_PASSWORD</code>, and save it.</li>
+<li><strong>Umbrel:</strong> right-click CleanCut's icon → <strong>Settings</strong> → <strong>Advanced</strong> → <strong>Open terminal</strong>. A
+  window for typing commands opens. Type <code>touch /config/cleanmedia/RESET_PASSWORD</code> and press Enter.</li>
+<li><strong>Unraid:</strong> the folder is <code>/mnt/user/appdata/clean-media/cleanmedia/</code>.</li>
+<li><strong>Docker Compose:</strong> <code>./config/cleanmedia/</code>, next to your docker-compose.yml.</li>
+<li><strong>Synology / QNAP / TrueNAS:</strong> the folder you chose for <code>/config</code> when installing, then <code>cleanmedia/</code>.</li>
+<li><strong>Any other server, from a terminal:</strong> <code>docker exec clean-media touch /config/cleanmedia/RESET_PASSWORD</code></li>
+</ul>
+</li>
+</ul>
+<h2 id="vpn">The VPN won't connect</h2>
+<p><strong>What this means:</strong> a VPN (virtual private network) is a private, scrambled connection through a
+VPN company's server. CleanCut sends all its download traffic through it, which keeps your home
+address private. Until the VPN connects, nothing downloads. (Only using CleanCut to clean the movies
+and shows you already have? Then you don't need a VPN at all.)
+That's on purpose: CleanCut's <em>download safety lock</em> (also called a kill switch) never lets
+downloads use your normal home connection. Your privacy is safe the whole time.</p>
+<p>After about two minutes, CleanCut shows the reason in red above the VPN details: on the <em>Private
+connection</em> step during first setup, and later under <em>Settings → Connection</em>. Find that message below.</p>
+<ol>
+<li><strong>"username or password was refused"</strong>: you're using <em>OpenVPN</em> (one of the two connection types).
+   OpenVPN needs a special <em>service</em> username and password from your VPN company, which is often
+   different from your website login. Copy them again from your VPN account, paste them in, and
+   press <strong>Save and connect</strong>.</li>
+<li><strong>"isn't answering over OpenVPN"</strong>: you're using <em>OpenVPN</em> too. Copy your OpenVPN <em>service</em>
+   username and password again (see step 1), or type a different country in <strong>Server country
+   (optional)</strong>, then press <strong>Save and connect</strong>.</li>
+<li><strong>"private key isn't valid"</strong>, <strong>"preshared key isn't valid"</strong>, <strong>"address isn't valid"</strong>,
+   <strong>"Your VPN server isn't answering"</strong> or <strong>"no internet comes through"</strong>: you're using
+   <em>WireGuard</em> (the faster connection type). Its <em>private key</em> is a long secret code from your VPN
+   company that ends with <code>=</code>. Make a <strong>new</strong> WireGuard key in your VPN account (AirVPN:
+   <em>Client Area → Devices</em>; Mullvad: <em>Account → WireGuard configuration</em>). Then paste the
+   <strong>Private key</strong>, the <strong>Preshared key</strong> (AirVPN only) and the <strong>Address</strong> again, and press
+   <strong>Save and connect</strong>. The Address looks like <code>10.123.45.67/32</code>. The <em>Where to find these</em> note
+   under <strong>Your VPN company</strong> shows where each one is.</li>
+<li><strong>"No VPN server matches the country"</strong>: check the spelling in <strong>Server country (optional)</strong>
+   (<code>Netherlands</code>, not <code>NL</code>), or leave it empty to use the nearest country.</li>
+<li><strong>"This server doesn't allow VPN connections"</strong>: your server hasn't given CleanCut permission to
+   make a VPN. CleanCut needs the <code>/dev/net/tun</code> device and the <code>NET_ADMIN</code> permission. The CasaOS
+   and Unraid templates include both. With plain Docker, add <code>--cap-add NET_ADMIN --device /dev/net/tun</code>.
+   On Synology, the VPN driver has to be switched on once (<code>insmod /lib/modules/tun.ko</code>; the install
+   guide's Synology section shows how, no terminal needed).</li>
+<li>Switch <strong>Connection type</strong> to the other choice (OpenVPN instead of WireGuard, or the other way
+   round). Some networks block one of them.</li>
+<li><strong>Restart CleanCut.</strong> It's like switching it off and on again. Nothing is lost: it picks up exactly where it left off.<ul>
+<li><strong>CasaOS:</strong> on the CasaOS dashboard, right-click CleanCut's icon (or click the ⋮ dots on the icon), then click the round-arrow restart button at the bottom of the menu.</li>
+<li><strong>Umbrel:</strong> on the Umbrel home screen, right-click CleanCut's icon → <strong>Restart</strong>.</li>
+<li><strong>Unraid:</strong> <em>Docker</em> tab → click CleanCut's icon → <strong>Restart</strong>.</li>
+<li><strong>Synology:</strong> <em>Container Manager</em> → <em>Container</em> → select clean-media → <strong>Action → Restart</strong>.</li>
+<li><strong>TrueNAS:</strong> <em>Apps</em> → select clean-media → <strong>Restart</strong>.</li>
+<li><strong>Docker:</strong> in a terminal (a window where you type commands), type <code>docker restart clean-media</code>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Skipped the VPN during setup?</strong> That's fine. Until a VPN is connected nothing downloads, and
+<em>Home</em>, <em>Find something to watch</em> and <em>Downloads</em> say <strong>Downloads are paused until your VPN is set
+up</strong>. Press <strong>Set up my VPN</strong> there to open <em>Settings → Connection</em>, tap your company under <strong>Your
+VPN company</strong> (tap <strong>Other</strong> if it isn't shown), fill in the details and press <strong>Save and connect</strong>.
+Changing to another VPN company later works the same way: CleanCut reconnects by itself.</p>
+<p><strong>Downloading without a VPN (not recommended).</strong> Under the VPN details in <em>Settings → Connection</em>
+is a small <strong>Download without a VPN</strong> link. Without a VPN, other computers in a download can see your
+home internet address. Only turn this off if everything you download is yours to download, such as
+public-domain films (films whose copyright has run out).</p>
+<p>CleanCut explains this, then asks you to tick two boxes and type <code>download without vpn</code>
+before it turns VPN protection off. While it's off, a red box at the top of every page says so,
+and the download safety lock is off too. Press <strong>Turn the VPN protection back on</strong> in that box (or
+save your VPN details with <strong>Save and connect</strong>) to send downloads through the VPN again, with the
+safety lock back on. Restoring a backup also turns VPN protection back on.</p>
+<h2 id="slow">Downloads are stuck at 0% or very slow</h2>
+<p><strong>What this means:</strong> downloads come from other people's computers that share the same file at the
+same moment. A download is slow when few people share it, when the VPN is off, or when <em>port
+forwarding</em> isn't set up. Port forwarding opens a door in the VPN (not on your home router) so more
+people can connect to you, which makes downloads much faster.</p>
+<ol>
+<li><strong>Check the VPN.</strong> Open <em>Settings → Connection</em>. A green box that says <strong>Private connection is
+   on</strong> means it's working. Downloads pause without it.</li>
+<li><strong>Run the check-up.</strong> Open <em>Help</em> and press <strong>Run check-up</strong>. If <strong>Downloader</strong> says port
+   forwarding isn't set up, do step 3.</li>
+<li><strong>Set up port forwarding</strong> in <em>Settings → Connection</em>:<ul>
+<li><strong>AirVPN:</strong> on airvpn.org, go to <em>Client Area → Ports</em> and reserve a port. Type that number in
+  <strong>Forwarded port (makes downloads much faster)</strong>, then press <strong>Save and connect</strong>.</li>
+<li><strong>Proton VPN, PIA and some others:</strong> turn on <strong>Use port forwarding (faster downloads, set up
+  automatically)</strong>, then press <strong>Save and connect</strong>. Proton VPN needs a paid plan, and <em>NAT-PMP
+  (port forwarding)</em> turned on when you make your WireGuard configuration.</li>
+<li><strong>Mullvad, NordVPN, Surfshark and some others</strong> don't offer port forwarding here. Downloads
+  still work, more slowly.</li>
+</ul>
+</li>
+<li>Rare or old titles may have few people sharing them. If a download on the <em>Downloads</em> page shows
+   a warning, press <strong>Try a different download</strong>. Otherwise, give it a day.</li>
+<li>Add more search sites (<em>Search sites</em> page), so CleanCut has more copies to choose from.</li>
+</ol>
+<h2 id="search">Search finds nothing, or says search isn't available</h2>
+<p><strong>What this means:</strong> CleanCut finds movies and shows through <em>search sites</em> (also called
+<em>indexers</em>): websites that list what can be downloaded. Prowlarr, one of the apps built into
+CleanCut, searches them for you. If no site is switched on, or the built-in apps are still
+starting, search comes back empty.</p>
+<ol>
+<li>Right after installing or restarting, the built-in apps need 2–5 minutes to start. Try again shortly.</li>
+<li>Open the <em>Search sites</em> page. At least one site must be switched <strong>On</strong>. Press <strong>Test</strong> next to
+   each one to check it answers. No sites yet? Search the list under <strong>Add a search site</strong> and press
+   <strong>Add</strong> next to a site you have permission to use. CleanCut doesn't add any sites for you.</li>
+<li>The VPN must be connected, because search sites are reached through it (see <em>The VPN won't connect</em>).</li>
+<li>Try a shorter title (<code>Charade</code> instead of <code>Charade (1963) 1080p</code>).</li>
+</ol>
+<h2 id="notfound">I added a title but it never downloads</h2>
+<p><strong>What this means:</strong> when you add a title, CleanCut keeps looking for a good copy to download. Until
+it finds one, the title waits on the <em>Downloads</em> page under <strong>Looking for a download</strong>. It starts by
+itself the moment a copy turns up.</p>
+<ol>
+<li>Some titles aren't on any of your search sites yet. There's nothing to do: CleanCut keeps
+   checking and starts by itself if one appears.</li>
+<li>Add another search site you have permission to use (<em>Search sites</em> page). Downloads that get stuck
+   or turn out to be broken are replaced by themselves while <strong>Replace stuck or broken downloads
+   automatically</strong> is on (<em>Settings → Downloads</em>).</li>
+<li>TV shows added with <strong>Only new episodes from now on</strong> wait until the next episode airs.</li>
+<li>On the <em>Downloads</em> page, open <strong>Still not downloading?</strong> at the bottom. It lists the usual reasons
+   with what to do, and marks the ones it can see happening right now.</li>
+</ol>
+<h2 id="plex-missing">A title downloaded but isn't in Plex</h2>
+<p><strong>What this means:</strong> Plex is the app your family watches on. It shows what's in the folders its
+libraries point at. A new title can be missing because it's still being cleaned, because Plex
+hasn't looked at the folder yet, or because a Plex library points at the wrong folder.</p>
+<ol>
+<li>It may still be cleaning. Check <em>Home → Recent activity</em>, or <strong>Being cleaned</strong> on the <em>Downloads</em> page.</li>
+<li>Plex has to look in the folders CleanCut saves new titles in. <em>Settings → Downloads → Where new
+   titles go</em> names those folders. The easy way: press <strong>Use the folders my Plex uses</strong> there, and
+   CleanCut saves new titles straight into the folders your Plex libraries already have (it can move
+   the ones it already downloaded too). The other way: in Plex, open <em>Settings → Libraries</em>, edit your
+   Movies library, choose <strong>Add folders</strong> and add the movies folder named there; do the same for TV.
+   If <em>Home</em> says <strong>Plex can't see … cleaned videos</strong>, this is the step that fixes it.<ul>
+<li><strong>Umbrel, from CleanCut 1.3.2 or earlier:</strong> new titles used to go into <em>Downloads → data → media</em>.
+  Now they go into <em>Downloads → movies</em> and <em>Downloads → tv</em>, or into your Plex folders if you chose
+  those. Titles downloaded before the update stay where they were until you press <strong>Move them here</strong>
+  under <em>Settings → Downloads → Where new titles go</em>.</li>
+</ul>
+</li>
+<li>In Plex, point at the library, click <strong>⋯</strong> and choose <strong>Scan Library Files</strong>.</li>
+<li>Only kid profiles can't see it? With <strong>Hide new titles from kids until they're cleaned
+   (recommended)</strong> on (<em>Kids &amp; Plex</em>), kids see a title only once it's clean. That's intentional.</li>
+</ol>
+<h2 id="wrong-version">The wrong version downloaded (another language, a foreign cut)</h2>
+<p><strong>What this means:</strong> the search sites listed a copy under the right name, but it's a different
+version: a dub in another language, or the Japanese or European release of an old cartoon. CleanCut
+notices when a title's sound is in another language than its own and says so under <em>Needs your
+attention</em> on <em>Home</em>. A title with no English sound shows as <strong>Not filterable</strong> in the <em>Library</em>:
+CleanCut can't clean it, so kids don't see it. A movie file far shorter than the film (a sample, or
+part of it) is replaced by itself; <em>Home</em> asks you only when that doesn't work.</p>
+<ol>
+<li>Open <em>Library</em>, choose the title under <strong>Manage a title</strong>, and open <strong>Wrong version? Choose a
+   different copy</strong>. For a show, pick the episode (or a whole season).</li>
+<li>Press <strong>Find copies</strong>. The copies your search sites have are listed best first, in plain words:
+   picture quality, size, language and how many people share it. <em>Its name on the site</em> often gives
+   the version away (for example <em>JAPANESE</em>, <em>GERMAN</em> or <em>PAL</em>).</li>
+<li>Press <strong>Use this copy</strong>, then <strong>Yes, use this copy</strong>. CleanCut downloads it, cleans it and swaps it
+   in. The copy you have stays until the new one is ready. A movie then keeps the copy you chose.</li>
+</ol>
+<p>If no copy looks right, try again in a day or two, or add another search site (<em>Settings → Search
+sites</em>). For a film you want in the language it was made in, press <strong>It's fine, keep it as it is</strong>:
+kids can then see it (within your age limit), with nothing muted. A movie whose copy is wrong in
+another way: <strong>Wrong copy? Get another one</strong> gets the best other copy without choosing.</p>
+<h2 id="waiting-subs">A title says "Waiting for subtitles"</h2>
+<p><strong>What this means:</strong> CleanCut finds bad words by reading the English subtitles (the written text of
+what's said). Bazarr, the subtitle finder built into CleanCut, looks for them online after a title
+downloads. Until subtitles arrive, the title waits, hidden from kids.</p>
+<ol>
+<li>Bazarr usually finds English subtitles within an hour. Give it time.</li>
+<li>With <strong>Speech recognition</strong> on (<em>Settings → Listening</em>; it starts on <em>Last resort</em>), CleanCut
+   listens to the audio itself, on your own server, when no subtitles turn up. It waits first:
+   12 hours unless you change <strong>Wait this many hours for subtitles first</strong>. With <strong>Only listen
+   overnight</strong> on, the listening happens between 1 and 7 am.</li>
+<li>If <strong>Speech recognition</strong> is set to <em>Off: wait for subtitles only</em> and no subtitles ever appear,
+   either set it to <em>Last resort</em> (CleanCut then listens after the wait), or allow the title for
+   kids yourself (<em>Kids &amp; Plex → Hidden from kids right now →</em> <strong>Allow anyway</strong>).</li>
+</ol>
+<h2 id="library">My own movies and shows aren't being cleaned</h2>
+<p><strong>What this means:</strong> CleanCut cleans the movies and shows you already have when it can see the
+folders they're in. It sees them under <code>/media</code>: your app store has to give CleanCut those folders,
+and you choose them in CleanCut.</p>
+<ol>
+<li>Open <em>Settings → General</em> and look under <strong>Your movies and shows</strong>. Tick each folder your Plex
+   movies and shows are in.</li>
+<li><strong>No folders listed?</strong> CleanCut can't see them yet. In CasaOS or ZimaOS, right-click CleanCut's
+   icon (or click the ⋮ dots on it) and choose <strong>Settings</strong>. Under <strong>Volumes</strong>, add your movies
+   folder (for example <code>/DATA/Media/Movies</code>) with <code>/media/Movies</code> as the folder inside CleanCut, and
+   your TV folder with <code>/media/TV</code>. Press <strong>Save</strong>. CleanCut restarts by itself. On Unraid,
+   Synology, TrueNAS or Docker, add the same folders with a container path that starts with <code>/media/</code>.
+   On <strong>Umbrel</strong>, CleanCut sees everything in Umbrel's <strong>Downloads</strong> folder already. If your movies are
+   in another folder or on a USB drive, right-click CleanCut's icon and choose <strong>Settings</strong>. Under
+   <strong>Access to your folders</strong>, choose the folder your Plex uses, then press <strong>Apply and restart</strong>.</li>
+<li><strong>A folder says "Not found right now"?</strong> The drive it's on may be unplugged, or the folder was
+   removed from CleanCut's settings in your app store. Plug it back in, or add it again (step 2).</li>
+<li>Titles from your own folders often have no subtitle file. CleanCut then listens to the audio
+   itself (<em>Settings → Listening</em>; <em>Last resort</em> listens straight away for your own files). With
+   listening off, put an English <code>.srt</code> subtitle file next to the video, with the same name.</li>
+<li>Cleaning takes a few minutes per movie (longer on smaller computers like a Raspberry Pi), one
+   title at a time, so a big library takes a while. <em>Home</em> shows what's being cleaned right now.</li>
+</ol>
+<p><strong>Good to know:</strong> CleanCut changes the files in these folders: it adds a clean audio track, and
+keeps the original audio inside the file as a backup track. Back up anything irreplaceable first.
+Shrinking oversized videos stays off for your own folders unless you switch on <strong>Also shrink videos
+in my own folders</strong> (<em>Settings → Space saving</em>).</p>
+<h2 id="failed">A title says "Needs attention"</h2>
+<p><strong>What this means:</strong> CleanCut tried to clean a title and couldn't. <em>Needs your attention</em> on <em>Home</em>
+names it and says why, with <strong>Try again</strong> and <strong>Mark clean</strong> buttons. Find the reason below.</p>
+<ul>
+<li>
+<p><strong>"No talking was heard"</strong>: often a silent film, which has nothing to mute: press <strong>Mark clean</strong>.
+  If it should have talking, its sound is broken: delete it and add it again (below).</p>
+</li>
+<li>
+<p><strong>"looks damaged or incomplete"</strong> or <strong>"has no audio track"</strong>: the download itself is bad. On
+  <em>Library</em>, choose the title under <strong>Manage a title</strong>, press <strong>Delete</strong>, then add it again from
+  <em>Find something to watch</em>. A fresh copy is downloaded.</p>
+</li>
+<li><strong>"Your media drive is full"</strong>: free some space (<em>Library → Manage a title → Delete</em>), then press
+  <em>Settings → System → Advanced →</em> <strong>Re-check whole library</strong>.</li>
+<li><strong>"CleanCut isn't allowed to change this file"</strong>: CleanCut runs as a user on your server, set by
+  <code>PUID</code> and <code>PGID</code> in CleanCut's settings in your app store. They must match the owner of your media
+  folder. The usual values are <code>1000</code>/<code>1000</code>; on Unraid <code>99</code>/<code>100</code>; on Synology often <code>1026</code>/<code>100</code>.
+  Change them, save, and CleanCut restarts.</li>
+<li>Anything else (for example <strong>"took too long"</strong>): CleanCut tries again by itself later. To retry
+  now, press <strong>Re-check whole library</strong>.</li>
+</ul>
+<h2 id="missed-word">A bad word slipped through</h2>
+<p><strong>What this means:</strong> CleanCut mutes the words it finds in the subtitles (and, when listening is on,
+in the audio). Subtitles are sometimes wrong or leave a word out, so now and then a word slips
+through. You can fix it in under a minute.</p>
+<ol>
+<li>On <strong>Home</strong>, open <strong>Report a word we missed</strong>. Pick the movie or episode, type about when it
+   happens (like <code>1:02:15</code> for 1 hour, 2 minutes and 15 seconds in) and press <strong>Mute it</strong>. CleanCut
+   then cleans that title again with the moment muted. That takes a few minutes for a movie (longer
+   on smaller computers like a Raspberry Pi).</li>
+<li>Type the word too, and it's added to your list for every title.</li>
+<li>Is it a word CleanCut doesn't know at all? On <strong>Word list</strong>, open <strong>Want to mute a word you don't
+   see here? Add your own words</strong>, type it and press <strong>Add</strong>. Your whole library is checked again
+   in the background, and the word is muted wherever the subtitles (or listening) find it. Put <code>*</code>
+   at the end to catch longer forms too (<code>frick*</code> also mutes <em>fricking</em>).</li>
+<li>If you often hear the start or end of a word, set <strong>How much to mute</strong> (<em>Settings → General</em>) to
+   <em>Balanced</em> (always a word before and after) or <em>Wide</em> (always the whole subtitle line). New
+   installs start on <em>Smart</em>, which mutes just the word when it's sure when the word is said, a word
+   or two around it when it's less sure, and the whole subtitle line when it can't tell.</li>
+<li>No subtitle-based filter is perfect. Setting <strong>Speech recognition</strong> to <em>Extra-safe</em> (<em>Settings →
+   Listening</em>) also listens to every title, which catches words the subtitles leave out. It's slower.</li>
+<li>Listening has its own weak spot: a word shouted under loud music or gunfire can go unheard (in
+   testing it caught 5 of the 7 words in an action film). A title with subtitles is safest: put an
+   English <code>.srt</code> file next to it (same name as the video, ending in <code>.en.srt</code>), and with
+   <em>Extra-safe</em> both are used.</li>
+</ol>
+<h2 id="too-much">Too much is muted (dialogue cut off)</h2>
+<p><strong>What this means:</strong> CleanCut is muting more than you'd like: either a little too much around each
+word, or words you don't mind hearing. Changes apply to your whole library in the background, and
+the original audio is always kept, so nothing is lost.</p>
+<ol>
+<li>Set <strong>How much to mute</strong> (<em>Settings → General</em>) to <em>Precise</em>. It mutes just the word every time
+   it can. <em>Smart</em> (where new installs start) does that only when it's sure when the word is said,
+   and mutes a little more when it's less sure. <em>Balanced</em> and <em>Wide</em> always mute more. With any
+   choice, a subtitle line whose timing looks unreliable is muted whole, because a wider mute is
+   better than a missed word.</li>
+<li>On <em>Word list</em>, check your <strong>Filter level</strong>. <em>Lite</em> mutes only strong profanity and slurs.
+   <em>Moderate</em> adds words such as <code>hell</code> and <code>damn</code>, and sexual and drug references. <em>Strict</em> adds
+   milder words such as <code>crap</code>, and religious expressions.</li>
+<li>To keep one particular word, pick it under <strong>Exclude words</strong> and press <strong>Exclude selected</strong>.</li>
+<li>Did you add a word of your own that you now want to hear? On <em>Word list</em>, open <strong>Add your own
+   words</strong> and press the word to take it off your list.</li>
+<li>Type a line into <strong>Test a sentence</strong> (<em>Word list</em>) to see exactly what would be muted.</li>
+</ol>
+<h2 id="kids-see">Kids see titles that aren't clean (or see nothing at all)</h2>
+<p><strong>What this means:</strong> CleanCut puts the label <strong>Kid Safe</strong> (a tag) on every clean title in Plex that's
+within your age limit. Each child's Plex profile is then set to show only titles with that label.
+If a child sees titles that aren't clean, their profile isn't restricted yet. If they see nothing at
+all, no titles have the label yet.</p>
+<ol>
+<li>Every child's Plex profile needs the restriction. <em>Kids &amp; Plex</em> shows the exact steps under <strong>How
+   to set up your kids' Plex profiles</strong> (<strong>Allow labels: Kid Safe</strong> under Movies <strong>and</strong> TV Shows).</li>
+<li>Can't find the label setting in Plex? Plex offers label restrictions only when the account that
+   owns the Plex server has <strong>Plex Pass</strong> (Plex's paid plan), and when the child's restriction profile
+   is set to <em>None</em>.</li>
+<li>Put a PIN on <strong>your own</strong> Plex profile, or a child can switch to it.</li>
+<li>Kids see nothing at all? Check that Plex is connected (<em>Kids &amp; Plex</em>). Titles get the label only
+   once they're clean and within <strong>Kids can watch</strong>, about a minute after cleaning finishes. Wait
+   for the first titles.</li>
+<li>Titles that were already in your library before CleanCut get the label once they've been
+   checked. Press <em>Settings → System → Advanced →</em> <strong>Re-check whole library</strong>.</li>
+</ol>
+<h2 id="plex-connect">CleanCut can't connect to Plex</h2>
+<p><strong>What this means:</strong> CleanCut talks to your Plex server to add labels and refresh your library. It
+signs in with your Plex account, then reaches the Plex server over your home network.</p>
+<ol>
+<li>Sign in again on <em>Kids &amp; Plex</em>, using the Plex account that <strong>owns</strong> the server: press <strong>Step 1: Sign
+   in with Plex</strong>, then <strong>Step 1: Open the Plex sign-in page</strong> and sign in on the Plex page that opens.
+   Come back to the CleanCut tab: it notices by itself within a few seconds, or press <strong>Step 2: I've
+   signed in</strong>. (Skipped Plex during setup? This is where to connect it.)</li>
+<li>Plex must be running and reachable. Open <code>http://&lt;plex-computer&gt;:32400/web</code> in a browser to check.
+   If Plex says the server isn't claimed yet, sign in there once so it belongs to your account.</li>
+<li>Plex on a <strong>different</strong> computer? CleanCut must be allowed to reach it outside the VPN. In
+   <em>Settings → Connection</em>, open <strong>Advanced</strong> (inside the VPN details) and make sure <strong>Home network
+   ranges that bypass the VPN</strong> includes that computer's network, then press <strong>Save and connect</strong>.
+   The usual home ranges are already there; <code>192.168.1.0/24</code>, for example, covers every address
+   from <code>192.168.1.0</code> to <code>192.168.1.255</code>.</li>
+</ol>
+<h2 id="engine">"The cleaning engine isn't running"</h2>
+<p><strong>What this means:</strong> the cleaning engine is the part of CleanCut that mutes and labels titles. While
+it's stopped, new titles wait (hidden from kids). Nothing is lost.</p>
+<ol>
+<li><strong>Restart CleanCut.</strong> It's like switching it off and on again. Nothing is lost: it picks up exactly where it left off.<ul>
+<li><strong>CasaOS:</strong> on the CasaOS dashboard, right-click CleanCut's icon (or click the ⋮ dots on the icon), then click the round-arrow restart button at the bottom of the menu.</li>
+<li><strong>Umbrel:</strong> on the Umbrel home screen, right-click CleanCut's icon → <strong>Restart</strong>.</li>
+<li><strong>Unraid:</strong> <em>Docker</em> tab → click CleanCut's icon → <strong>Restart</strong>.</li>
+<li><strong>Synology:</strong> <em>Container Manager</em> → <em>Container</em> → select clean-media → <strong>Action → Restart</strong>.</li>
+<li><strong>TrueNAS:</strong> <em>Apps</em> → select clean-media → <strong>Restart</strong>.</li>
+<li><strong>Docker:</strong> in a terminal (a window where you type commands), type <code>docker restart clean-media</code>.</li>
+</ul>
+</li>
+<li>If the message comes back, open <em>Settings → System</em> and look at <strong>System status</strong>. Note which
+   part doesn't say <em>Running</em>, and send that together with CleanCut's logs (see <em>I can't open the
+   dashboard</em>, step 6) with your question.</li>
+</ol>
+<h2 id="disk">The media drive is full, or looks disconnected</h2>
+<p><strong>What this means:</strong> your movies and shows live on your media drive: the big drive you chose for
+CleanCut's <code>/data</code> folder when installing. When it's full, nothing new can download or be cleaned.
+"Disconnected" means CleanCut can't see the drive at all, usually because a USB drive came unplugged
+or the server didn't connect it when it started.</p>
+<ul>
+<li><strong>Full:</strong> delete what you no longer watch (<em>Library → Manage a title → Delete</em>). Make sure <strong>Free up
+  space as soon as a title is cleaned</strong> is on (<em>Settings → Downloads</em>): each title then takes up space
+  only once. <strong>Shrink oversized videos in the background</strong> (same page) also saves space over time: after
+  a title is cleaned, a video file that's much bigger than it needs to be waits in a queue and is
+  re-saved in a more space-efficient format in the background, on your server's graphics chip if
+  CleanCut can use one. What you see and hear stays the same. Switch it off there to stop it.</li>
+<li><strong>"Media drive looks disconnected":</strong> check that the drive is plugged in and switched on, and that
+  your server shows it, then restart CleanCut. CleanCut never forgets your cleaned titles because of
+  a missing drive.</li>
+</ul>
+<h2 id="hardlinks">"Downloads are being copied into your library"</h2>
+<p><strong>What this means:</strong> when a download finishes, CleanCut normally adds it to your library with a
+<em>hardlink</em>: a second name for the same file, so it shows up in two folders without using space
+twice. That only works when downloads and your library are on the <strong>same drive</strong>, inside the one
+folder you gave CleanCut as <code>/data</code>. Otherwise the file is copied, which uses twice the space for a while.</p>
+<ol>
+<li>Use one folder for everything (for example <code>/DATA/Media/data</code>). Don't point <code>/data/media</code> or
+   <code>/data/torrents</code> at different drives or shared folders.</li>
+<li>Drives formatted as <strong>exFAT</strong> or <strong>FAT32</strong> (the way many USB drives come), and some network
+   shares, can't make hardlinks. For media, use a drive formatted as ext4, XFS, Btrfs
+   or ZFS (Linux formats). Formatting erases a drive, so copy your files off first.</li>
+<li>On Windows or Mac (Docker Desktop), use a drive formatted <strong>NTFS</strong> (Windows) or <strong>APFS</strong> (Mac).
+   If downloads are still copied there, that's expected: <strong>Free up space as soon as a title is
+   cleaned</strong> (<em>Settings → Downloads</em>) removes the extra copy.</li>
+<li><strong>Restart CleanCut.</strong> It's like switching it off and on again. Nothing is lost: it picks up exactly where it left off.<ul>
+<li><strong>CasaOS:</strong> on the CasaOS dashboard, right-click CleanCut's icon (or click the ⋮ dots on the icon), then click the round-arrow restart button at the bottom of the menu.</li>
+<li><strong>Umbrel:</strong> on the Umbrel home screen, right-click CleanCut's icon → <strong>Restart</strong>.</li>
+<li><strong>Unraid:</strong> <em>Docker</em> tab → click CleanCut's icon → <strong>Restart</strong>.</li>
+<li><strong>Synology:</strong> <em>Container Manager</em> → <em>Container</em> → select clean-media → <strong>Action → Restart</strong>.</li>
+<li><strong>TrueNAS:</strong> <em>Apps</em> → select clean-media → <strong>Restart</strong>.</li>
+<li><strong>Docker:</strong> in a terminal (a window where you type commands), type <code>docker restart clean-media</code>.</li>
+</ul>
+</li>
+</ol>
+<h2 id="gpu">Using a graphics card to listen faster</h2>
+<p><strong>What this means:</strong> <em>listening</em> (speech recognition) is how CleanCut finds words in titles that
+have no subtitles. It runs on your server's processor. An <strong>NVIDIA</strong> graphics card makes it much
+faster, but only once your server lets CleanCut's container (the sealed box CleanCut runs in) use
+the card. Everything else (Intel or AMD graphics, Raspberry Pi, Mac) listens on the processor, with
+nothing to set up.</p>
+<ol>
+<li>Install the NVIDIA driver on the server, and the <em>NVIDIA Container Toolkit</em> (the piece that lets
+   containers use the card). Unraid: the <strong>Nvidia Driver</strong> plugin; TrueNAS: <em>Apps → Settings →
+   Install NVIDIA Drivers</em>.</li>
+<li>Give CleanCut the card:<ul>
+<li><strong>Unraid:</strong> edit the container, turn on <em>Advanced View</em>, add <code>--runtime=nvidia</code> to <em>Extra Parameters</em>.</li>
+<li><strong>Docker Compose / CasaOS / TrueNAS:</strong> add <code>gpus: all</code> under the clean-media service.</li>
+<li><strong>Docker:</strong> add <code>--gpus all</code> to <code>docker run</code>.</li>
+</ul>
+</li>
+<li>Restart CleanCut. <em>Settings → Listening</em> shows the card's name. The first time, it downloads
+   about 1.5 GB of helper files for it.</li>
+</ol>
+<h2 id="helpers">Using a second computer to listen faster (helper computers)</h2>
+<p><strong>What this means:</strong> a <em>helper computer</em> is another computer in your home, such as a gaming PC or a
+laptop, that does the listening (speech recognition) for your server, so titles without subtitles are
+ready sooner. It runs CleanCut too, in helper mode, and only listens: the queue, cleaning the files,
+Plex and your settings all stay on the server. Helper computers come with a license (Cleaner or
+Suite); they aren't part of the free trial.</p>
+<ol>
+<li>On the server's dashboard: <em>Settings → Helper computers</em>. Switch on <strong>Let helper
+   computers work for this server</strong>, then press <strong>Pair a helper</strong>.</li>
+<li>
+<p>On the helper computer, copy the one line it shows for that computer's system:</p>
+<ul>
+<li><strong>Windows:</strong> open <em>PowerShell</em> (press the Windows key, type <em>PowerShell</em>, press Enter), paste the
+  line and press Enter.</li>
+<li><strong>Mac or Linux:</strong> open <em>Terminal</em>, paste the line and press Return.</li>
+</ul>
+<p>It installs Docker if it's missing (asking first; Windows may need a restart, then paste the same
+line again), starts the helper and pairs it with your server by itself. The line works for a day.
+3. The helper's own page opens at <code>http://localhost:8590</code>. Create a password for it there.
+4. Within a minute, the server's <em>Helper computers</em> list shows it as <em>online</em>.</p>
+</li>
+<li>
+<p><strong>It says it can't reach the server:</strong> both computers must be on the same home network (or
+  Tailscale). On the helper's page, <strong>Test connection</strong> says exactly what's wrong.</p>
+</li>
+<li><strong>Your server runs Umbrel, and the helper can't connect:</strong> right-click CleanCut's icon on the Umbrel
+  home screen → <strong>Settings</strong>, switch off <strong>Require Umbrel login</strong> and apply the change. CleanCut
+  still asks for your parent password.</li>
+<li><strong>It says helper computers are switched off:</strong> switch them on in step 1 (a license is needed).</li>
+<li><strong>The helper shows as offline:</strong> that computer is asleep or switched off. Titles waiting for it go
+  back to the server within 15 minutes, and the server listens by itself as before.</li>
+<li><strong>Home network (or Tailscale) only.</strong> Never forward port 8585 to the internet on your router.</li>
+<li><em>Only listen overnight</em> is for the server's own listening; a helper listens whenever it's on.</li>
+<li><strong>Pause</strong> on the helper's page stops at once, and the server takes the title back.</li>
+<li>To stop using one, press <strong>Remove</strong> next to it in the server's list.</li>
+</ol>
+<h2 id="license">The free trial is used up, or my license key isn't accepted</h2>
+<p><strong>What this means:</strong> the free trial cleans 3 movies and 10 TV episodes with every feature. They're
+counted separately, so cleaning a movie never uses up an episode, and the <em>Try it now</em> movie doesn't
+count at all. Once the 3 trial movies (or 10 trial episodes) are used up, new ones wait, hidden
+from kids, until you add a license key. A license is a one-time purchase with free updates for life.</p>
+<ol>
+<li>Titles cleaned during the trial stay clean. <em>Settings → Account → License</em> shows how many trial
+   movies and episodes are left.</li>
+<li>To buy one, open <em>Settings → Account → License</em> and press <strong>Buy a license</strong>. Your key appears on
+   the thank-you page and arrives by email (check your spam folder too).</li>
+<li>Paste the <strong>whole</strong> key into <strong>License key</strong> under <em>Settings → Account → License</em>, then press
+   <strong>Activate</strong>. It's one long line; spaces or line breaks are fine. Titles that were waiting start
+   being cleaned right away, a few minutes per movie (longer on smaller computers like a Raspberry Pi).</li>
+<li>Lost the key? Under <em>Settings → Account → License</em>, use <strong>Have it emailed to you again</strong>, or
+   reply to the email your key came in.</li>
+<li><strong>Two editions.</strong> <em>CleanCut Cleaner</em> cleans the movies and shows you already have. <em>CleanCut
+   Suite</em> also finds and downloads new ones. Keys bought before there were two editions are Suite
+   keys. With a Cleaner key, <em>Find something to watch</em>, <em>Downloads</em>, <em>Requests</em> and <em>Search sites</em>
+   aren't shown, and CleanCut needs no VPN.</li>
+<li><strong>Upgrading from Cleaner to Suite.</strong> Press <strong>Upgrade to Suite</strong> under <em>Settings → Account →
+   License</em> (or <em>Settings → General</em>), paste your Cleaner key on the shop page and pay the
+   difference. Your Suite key is emailed to the address you bought the Cleaner with. Paste it under
+   <em>Settings → Account → License</em> and press <strong>Activate</strong>, then choose <em>Also find and download new
+   ones</em> under <em>Settings → General</em>. If you installed with the Cleaner's setup file, finding and
+   downloading needs the full install file (see the install guide), which adds what the VPN needs.</li>
+</ol>
+<h2 id="backup">Backing up, restoring, or moving to a new server</h2>
+<p><strong>What this means:</strong> a backup is one file with everything CleanCut needs to carry on: your settings,
+word list, history, VPN and Plex details, license, and your movie and show lists. Your movies and shows
+themselves aren't in it; they stay on your media drive. Unless you change it, CleanCut makes a backup
+by itself every week and keeps the newest 4.</p>
+<ol>
+<li>To change how often, how many to keep, or where they're kept, open <em>Settings → System</em> and look
+   under <strong>Backups</strong>. If your media drive is a separate drive, choose <strong>Your media drive</strong> under
+   <strong>Where to keep them</strong>: if the drive with CleanCut's settings ever fails, the backups are safe there.</li>
+<li>To make one right now, press <strong>Back up now</strong>. To keep a copy somewhere else too (a USB stick or
+   cloud storage), press <strong>Download</strong> next to it under <strong>Saved backups</strong>. Keep it private: it contains
+   your VPN keys.</li>
+<li>To go back to a backup, press <strong>Restore</strong> next to it, then <strong>Restore this backup</strong>. CleanCut
+   restarts and is back in about a minute. Sign in with the parent password you used when that backup
+   was made.</li>
+<li><strong>Moving to a new server, or reinstalling:</strong> install CleanCut, and on the first setup step open
+   <strong>Moving from another server? Restore a backup</strong>. Backups kept on your media drive are listed
+   there; otherwise upload a backup file you downloaded.</li>
+<li><strong>Automatic backups aren't working:</strong> <em>Settings → System</em> says why under <strong>Backups</strong>. If your
+   media drive is unplugged or full, plug it back in or free up some space; CleanCut tries again
+   every hour. Or choose <strong>CleanCut's settings folder</strong> under <strong>Where to keep them</strong>.</li>
+</ol>
+<h2 id="slow-server">The server feels slow while cleaning</h2>
+<p><strong>What this means:</strong> cleaning, listening and shrinking use some of your server's power. On a small
+server, that can make Plex or other apps feel slow while they run. These settings keep CleanCut out
+of the way.</p>
+<ol>
+<li>Keep <strong>Pause cleaning while someone is watching Plex</strong> on (<em>Settings → General</em>).</li>
+<li>On <em>Settings → Listening</em>, set <strong>Listening quality</strong> to <em>Fast</em>, or turn on <strong>Only listen
+   overnight (1–7 am) so the server stays snappy</strong>.</li>
+<li><strong>Shrink oversized videos in the background</strong> (<em>Settings → Space saving</em>) pauses while someone
+   watches Plex too. Turn it off if the server still feels slow.</li>
+<li>Cleaning copies the picture as it is, without re-encoding it (re-making the video, which is
+   slow), so the work is mostly reading and writing the drive. It still takes a few minutes per
+   movie (longer on smaller computers like a Raspberry Pi), and finishes by itself.</li>
+</ol>
+<h2 id="audio">No sound, wrong sound or out-of-sync sound on the TV</h2>
+<p><strong>What this means:</strong> every cleaned title has a clean audio track called <strong>Clean (Family Safe)</strong>,
+plus the original as a backup track. Plex picks which track plays, and some TVs and sound bars
+can't play every audio format.</p>
+<ol>
+<li>In the Plex player, open the audio menu and make sure <strong>Clean (Family Safe)</strong> is selected.</li>
+<li>Older TVs or sound bars: set <strong>Clean audio format</strong> to <em>Dolby Digital 5.1</em> (<em>Settings → General</em>).
+   For phones and tablets, <em>Stereo AAC</em> plays everywhere. Titles are re-cleaned in the background to match.</li>
+<li>If only one title is out of sync, the download itself is usually the problem. Delete it
+   (<em>Library → Manage a title → Delete</em>) and add it again.</li>
+</ol>
+<h2 id="subs-on">Subtitles show up by themselves on the TV</h2>
+<p><strong>What this means:</strong> CleanCut marks its clean subtitles as the main (default) subtitle track, so
+some Plex apps show them without being asked.</p>
+<p>In Plex, open <em>Settings → Languages</em> and set <strong>Subtitle mode</strong> to <em>Manually selected</em>. To see
+subtitles when you want them, pick <strong>English (Clean)</strong> in the player.</p>
+<h2 id="starting">"The built-in apps are still starting" for a long time</h2>
+<p><strong>What this means:</strong> inside CleanCut run well-known apps that do the behind-the-scenes work:
+Sonarr (TV shows), Radarr (movies), Prowlarr (search sites), qBittorrent (downloads) and Bazarr
+(subtitles). CleanCut starts them and links them together for you. Until that's done, searching
+and downloading wait.</p>
+<ol>
+<li>The first start takes up to 5 minutes. Later starts take about a minute.</li>
+<li>Open <em>Settings → System</em> and look at <strong>System status</strong>. Every part should say <em>Running</em>. The
+   downloader and the apps for TV shows, movies, search sites and subtitles wait for the VPN, so
+   connect the VPN first.</li>
+<li>Press <em>Settings → System → Advanced →</em> <strong>Re-connect apps</strong>.</li>
+<li><strong>Restart CleanCut.</strong> It's like switching it off and on again. Nothing is lost: it picks up exactly where it left off.<ul>
+<li><strong>CasaOS:</strong> on the CasaOS dashboard, right-click CleanCut's icon (or click the ⋮ dots on the icon), then click the round-arrow restart button at the bottom of the menu.</li>
+<li><strong>Umbrel:</strong> on the Umbrel home screen, right-click CleanCut's icon → <strong>Restart</strong>.</li>
+<li><strong>Unraid:</strong> <em>Docker</em> tab → click CleanCut's icon → <strong>Restart</strong>.</li>
+<li><strong>Synology:</strong> <em>Container Manager</em> → <em>Container</em> → select clean-media → <strong>Action → Restart</strong>.</li>
+<li><strong>TrueNAS:</strong> <em>Apps</em> → select clean-media → <strong>Restart</strong>.</li>
+<li><strong>Docker:</strong> in a terminal (a window where you type commands), type <code>docker restart clean-media</code>.</li>
+</ul>
+</li>
+</ol>
+<h2 id="remote">Using CleanCut away from home, and phone apps like Helmarr and nzb360</h2>
+<p><strong>What this means:</strong> at home, your phone reaches CleanCut over your Wi-Fi. Away from home it can't,
+because your home network is private. The free <strong>Tailscale</strong> app fixes that safely: it makes a
+private, encrypted link between your own devices, so your phone reaches your server from anywhere,
+as if you were home. No router changes, and nothing is opened to the internet.</p>
+<p>Tailscale is a different thing from the VPN CleanCut uses for downloads. The download VPN hides
+your downloads; Tailscale only connects your own phone and server to each other. They work side by
+side, and your downloads still only ever go through the download VPN. Tailscale's <em>Personal</em> plan
+is free for personal (non-business) use.</p>
+<p><strong>Part 1: put Tailscale on your server (once)</strong></p>
+<ol>
+<li>Make a free account at <a href="https://tailscale.com">tailscale.com</a> (<strong>Get Started</strong>). You can sign up with an account you
+   already have, such as Google, Microsoft or Apple.</li>
+<li>Install Tailscale on the server and sign in with that account:<ul>
+<li><strong>CasaOS, ZimaOS or Umbrel:</strong> open the <strong>App Store</strong>, search for <strong>Tailscale</strong> and click
+  <strong>Install</strong>. Then click its icon on the home screen and sign in on the page that opens.</li>
+<li><strong>Unraid, Synology, TrueNAS:</strong> Tailscale is in your server's app store too (Unraid: <em>Apps</em> tab;
+  Synology: <em>Package Center</em>; TrueNAS: <em>Apps</em>). Install it and follow its sign-in steps. Tailscale's
+  own guide for each is at <a href="https://tailscale.com/kb/1307/nas">tailscale.com/kb/1307/nas</a>.</li>
+<li><strong>Windows or Mac:</strong> install Tailscale from <a href="https://tailscale.com/download">tailscale.com/download</a> on the computer that runs
+  CleanCut, and sign in.</li>
+<li><strong>Raspberry Pi or other Linux:</strong> in a terminal, type
+  <code>curl -fsSL https://tailscale.com/install.sh | sh</code>, then <code>sudo tailscale up</code>, and open the
+  link it shows to sign in.</li>
+</ul>
+</li>
+<li>Recommended: stop Tailscale from signing your server out every few months. Go to
+   <a href="https://login.tailscale.com/admin/machines">login.tailscale.com/admin/machines</a>, click the <strong>⋯</strong> menu at the end of your server's row, and
+   choose <strong>Disable key expiry</strong>.</li>
+</ol>
+<p><strong>Part 2: put Tailscale on your phone</strong></p>
+<ol>
+<li>Install <strong>Tailscale</strong> from the App Store (iPhone) or Google Play (Android).</li>
+<li>Open it and sign in with the <strong>same account</strong> you used for the server. When your phone asks to
+   add a VPN configuration, allow it: that's how Tailscale makes its private link.</li>
+<li>Keep Tailscale switched on whenever you want to reach home. Phones run one VPN app at a time, so
+   if you use another VPN app on your phone, turn it off while you use Tailscale.</li>
+</ol>
+<p><strong>Part 3: open CleanCut from anywhere</strong></p>
+<ol>
+<li>Find your server's <strong>Tailscale name</strong>. Your devices are listed by name in the Tailscale app on
+   your phone and at <a href="https://login.tailscale.com/admin/machines">login.tailscale.com/admin/machines</a>. The server is one of them, for example <code>casaos</code>.</li>
+<li>In your phone's browser, go to <code>http://&lt;server's Tailscale name&gt;:8585</code>, for example
+   <code>http://casaos:8585</code> (use your app store's port if you changed it). Sign in with your parent password.</li>
+<li>Name won't open? Use the server's <strong>Tailscale address</strong> instead: four numbers that start with
+   <code>100.</code>, listed with the server in the same places (for example <code>http://100.101.102.103:8585</code>).</li>
+<li>Tip: add the page to your home screen so it opens like an app (iPhone: Share → <strong>Add to Home
+   Screen</strong>; Android: ⋮ → <strong>Add to Home screen</strong>).</li>
+<li>Don't open ports on your router (that means making your server reachable by anyone on the
+   internet). With Tailscale it's not needed, and it's not recommended.</li>
+</ol>
+<p><strong>Part 4: phone apps such as Helmarr and nzb360 (optional)</strong></p>
+<p>Behind CleanCut's simple pages run Sonarr (TV shows), Radarr (movies), Prowlarr (search sites),
+qBittorrent (downloads) and Bazarr (subtitles). They're powerful but hard to set up by hand, so
+CleanCut sets them up for you and keeps them out of sight. If you'd like a phone app for them,
+<strong>Helmarr</strong> (iPhone and iPad, iOS 26 or later) and <strong>nzb360</strong> (Android) can talk to them directly. Both are free to
+download, with paid upgrades. This is optional: CleanCut's own pages already work in your phone's
+browser. Everything added through a phone app still downloads through your VPN and is cleaned
+before kids can see it.</p>
+<ol>
+<li><strong>Turn it on in CleanCut.</strong> Open the page list (on a phone, tap the menu button at the top left),
+   then under <em>Setup</em> choose <strong>Settings</strong>. Open the <strong>Connection</strong> tab (swipe the row of tabs if you
+   don't see it), scroll down to <strong>Phone apps and request services</strong>, and switch on <strong>Allow phone
+   apps and request services</strong>.</li>
+<li><strong>See what to copy.</strong> CleanCut now shows the <strong>Host</strong> (your server's address) and <strong>Port</strong> to use,
+   and a table with each service's <strong>Path</strong> and <strong>API key</strong> (a long password that lets an app talk
+   to another app; keep it private). qBittorrent uses the username <code>admin</code> and the password shown
+   in the table instead.</li>
+<li><strong>Add each service in your phone app</strong>, choosing the matching type (Sonarr, Radarr, Prowlarr,
+   qBittorrent, Bazarr):<ul>
+<li>If the app has one address box, type it all together:
+  <code>http://&lt;host&gt;:&lt;port&gt;&lt;path&gt;</code>, for example <code>http://192.168.1.50:8585/sonarr</code>.</li>
+<li>If it has separate boxes, type the host and the port in theirs, and the path (for example
+  <code>/sonarr</code>) in the box called <em>URL base</em> or <em>path</em>.</li>
+<li>Paste that service's API key (or, for qBittorrent, the username and password). Leave SSL or
+  HTTPS <strong>off</strong>.</li>
+</ul>
+</li>
+<li><strong>Helmarr:</strong> CleanCut's <em>Settings → Connection</em> page has these steps with your own details filled
+   in, under <strong>Step by step: Helmarr</strong>.</li>
+<li><strong>nzb360:</strong> in nzb360's settings, add Sonarr, Radarr, Prowlarr, Bazarr and qBittorrent the same
+   way: the address including the path, and the API key.</li>
+<li><strong>Away from home:</strong> with Tailscale on, use the server's Tailscale name as the host (for example
+   <code>http://casaos:8585/radarr</code>). If you use the Tailscale name everywhere, the same setup works at
+   home and away. Helmarr can also keep a separate home address and away address for each service.</li>
+<li><strong>Seerr</strong>, a request service where family members ask for titles, connects the same way: see <strong>Step by
+   step: Seerr (family requests)</strong> on the same page.</li>
+</ol>
+<p>Use phone apps to add, search and check on titles. Avoid changing their settings (quality
+profiles, folders, download clients): CleanCut set those up, and changes there can break its
+automatic setup.</p>
+<p>If a phone app can't connect:</p>
+<ol>
+<li><strong>On Umbrel</strong>, and the app gets a sign-in page instead of an answer: Umbrel is asking for its own
+   password first, which apps can't type. Right-click CleanCut's icon → <strong>Settings</strong>, switch off
+   <strong>Require Umbrel login</strong> and apply the change. CleanCut still asks for your parent password.</li>
+<li>It says <strong>"Phone app access is off"</strong>: the switch in step 1 above is off. Turn it on, wait a few
+   seconds, and try again.</li>
+<li>Check the path is included (<code>/sonarr</code>, <code>/radarr</code>...), the port is the one CleanCut shows, and
+   SSL is off.</li>
+<li>Away from home, check Tailscale is switched on on your phone.</li>
+</ol><div class="guides"><h2 id="guides">Guides</h2><ul><li><a href="/cleancut/plex-profanity-filter/">How to filter profanity in Plex (2026)</a></li></ul></div></div></div>
+</main>
+<div class="cc-foot"><div class="wrap"><span>CleanCut Suite 1.3.4 &middot; by Harrelson Products and Services</span>
+<span><a href="/cleancut/install/">Install</a> &middot; <a href="/cleancut/downloads/">Downloads</a> &middot; <a href="/cleancut/remote/">From your phone</a> &middot;
+<a href="/cleancut/help/">Help</a> &middot; <a href="/cleancut/lost-key/">Lost your key?</a> &middot;
+<a href="/cleancut/refunds/">Refunds</a> &middot; <a href="/cleancut/license/">License</a> &middot;
+<a href="/legal/terms/">Terms</a> &middot; <a href="/legal/privacy/">Privacy</a></span>
+<span class="plex">CleanCut Suite is not affiliated with or endorsed by Plex Inc.</span></div></div>
+<script src="/cleancut/cleancut.v1.js?v=31f9e755" defer></script>
+</body>
+</html>

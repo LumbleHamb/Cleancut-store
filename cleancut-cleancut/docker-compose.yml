@@ -6,6 +6,9 @@ services:
       # The format here is: <app-id>_<docker-service-name>_1
       APP_HOST: cleancut-cleancut_server_1
       APP_PORT: 8585
+      # CleanCut has its own password. Umbrel's login on top of it would block the kids' page, phone
+      # apps and helper computers, which can't sign in to Umbrel (as Jellyfin and Immich do it).
+      PROXY_AUTH_ADD: "false"
 
   server:
     image: ghcr.io/lumblehamb/clean-media-stack:1.3.3@sha256:a23dcbfd1b05c02480047818a44984467a2f15b9aa1c41efe0f201a48794b3a6

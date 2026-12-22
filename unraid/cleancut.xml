@@ -2,7 +2,7 @@
 <Container version="2">
   <Name>CleanCut</Name>
   <Repository>ghcr.io/lumblehamb/clean-media-stack:latest</Repository>
-  <Registry>https://github.com/LumbleHamb/cleancut-store/pkgs/container/clean-media-stack</Registry>
+  <Registry>https://github.com/users/LumbleHamb/packages/container/package/clean-media-stack</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
   <Support></Support>

@@ -11,10 +11,8 @@ audio stays inside each file as a backup track. Clean titles get a Kid Safe labe
 profiles only see clean titles within the age limit you choose, and there's an optional built-in
 VPN with a kill switch. CleanCut Cleaner is just the cleaning, for media you already have.
 
-Try it free on 3 movies and 10 TV episodes, with every feature and no card. Then it's **$2.99**
-(CleanCut Cleaner) or **$5.99** (CleanCut Suite), once; Cleaner to Suite later is $3. These are
-launch prices, and they end on **January 1, 2027**: from then on new buyers pay $9.99 (Cleaner)
-or $14.99 (Suite), and Cleaner to Suite is $5. If you've bought, your price never changes and it's
+Try it free on 3 movies and 10 TV episodes, with every feature and no card. Then it's **$9.99**
+(CleanCut Cleaner) or **$14.99** (CleanCut Suite), once; Cleaner to Suite later is $5. If you've bought, your price never changes and it's
 yours forever, with free updates. There is no CleanCut subscription. 30-day money-back guarantee: if CleanCut won't run on your server, or
 doesn't do what its page says, email ethen@harrelsons.org within 30 days and we'll refund you in
 full.
